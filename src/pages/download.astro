@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+
+// TODO(owner): before publishing, replace the href="#" placeholders below
+// with the real APK download link(s) (GitHub Release / Hugging Face / own
+// host) and delete the visible draft note.
+---
+
+<BaseLayout title="Download — PythonSTB" description="Download PythonSTB for Android and browse the Python 3.12 wheel catalog.">
+  <div class="container">
+    <div class="page-head">
+      <span class="eyebrow-label" data-i18n="nav.download">Download</span>
+      <h1 data-i18n="dl.title">Get PythonSTB</h1>
+      <p data-i18n="dl.lead">Pick your device type below. One app install, then every package is a PipManager tap away.</p>
+    </div>
+
+    <div class="note" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span data-i18n-html="dl.note"><strong>Draft placeholder:</strong> this local preview does not link to a real APK yet. The owner will add the official download link here before publishing — the layout below is final.</span>
+    </div>
+
+    <section class="block">
+      <div class="grid cols-2">
+        <div class="card dl-card">
+          <span class="icon-tile green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </span>
+          <h3 data-i18n="dl.card1.title">Android — real phone or tablet</h3>
+          <p data-i18n="dl.card1.body">The full app with Python 3.12 and PipManager, for ARM64 devices running Android 7.0 (API 24) or newer.</p>
+          <div class="specs">
+            <span>ARM64 · arm64_v8a</span>
+            <span>Android API 24+</span>
+            <span data-i18n="dl.card1.spec3">Python 3.12 inside</span>
+          </div>
+          <div class="dl-foot">
+            <!-- TODO: replace href="#" with the real APK download URL -->
+            <a class="btn btn-primary" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="dl.card1.btn">Download the APK</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card dl-card">
+          <span class="icon-tile blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          <h3 data-i18n="dl.card2.title">Android — emulator (x86_64)</h3>
+          <p data-i18n="dl.card2.body">The same app for development in an Android emulator on your computer. Wheels for this build use the x86_64 tag.</p>
+          <div class="specs">
+            <span>x86_64</span>
+            <span>Android API 24+</span>
+            <span data-i18n="dl.card2.spec3">For dev & testing</span>
+          </div>
+          <div class="dl-foot">
+            <!-- TODO: replace href="#" with the real APK download URL -->
+            <a class="btn btn-ghost" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="dl.card2.btn">Download for emulator</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-lg" style="display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
+        <div>
+          <h3 style="margin-bottom:6px;" data-i18n="dl.cat.title">Browse the packages first</h3>
+          <p data-i18n="dl.cat.body">The wheel catalog is a PEP 503 simple repository — numpy, pandas, scipy, pillow, duckdb, opencv and many more, ready to install by name.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://pythonstb.gitlab.io/pypi312/wheels/">
+          <span data-i18n="dl.cat.btn">Open the wheel catalog</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow-label" data-i18n="dl.steps.eyebrow">After installing</span>
+      <h2 data-i18n="dl.steps.title">Three steps and you're running Python</h2>
+      <p class="sub" data-i18n="dl.steps.sub">From first launch to your first installed package in under a minute.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3 data-i18n="dl.s1.title">Open PipManager</h3>
+            <p data-i18n="dl.s1.body">Launch PythonSTB and open PipManager from the home screen.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3 data-i18n="dl.s2.title">Type a package name</h3>
+            <p data-i18n-html="dl.s2.body">For example <span class="inline-code">numpy</span> — or several at once: <span class="inline-code">numpy pandas</span>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <h3 data-i18n="dl.s3.title">Press Install</h3>
+            <p data-i18n="dl.s3.body">Wait for the install to finish. PipManager shows live output and a clear success message when it's done.</p>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row text-left-row mt-lg">
+        <a class="btn btn-ghost" href={withBase('/guides/')} data-i18n="dl.guidebtn">Read the full guide</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow-label" data-i18n="dl.req.eyebrow">Requirements</span>
+      <h2 data-i18n="dl.req.title">System requirements</h2>
+      <p class="sub" data-i18n="dl.req.sub">Nothing exotic — if it runs modern Android, it runs PythonSTB.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="dl.th.req">Requirement</th><th data-i18n="feat.th.detail">Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Android</td><td data-i18n="dl.req.android">API 24 (Android 7.0) or newer</td></tr>
+            <tr><td data-i18n="dl.req.arch">Architecture</td><td data-i18n="dl.req.arch.d">ARM64 (real devices) · x86_64 (emulators)</td></tr>
+            <tr><td>Python</td><td data-i18n="dl.req.python">3.12, embedded in the app</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

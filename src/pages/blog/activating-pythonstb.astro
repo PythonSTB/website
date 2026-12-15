@@ -1,0 +1,161 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+const frontmatter = {
+  title: 'How to activate PythonSTB',
+  description: 'From NOT AUTHORIZED to a lifetime license: copy ID1 + ID2 from the app, pay 15€ / $17 by card or BTC, email the Transaction ID, then press RETRY VERIFYING.',
+  date: '2026-12-13',
+};
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+const img = (name: string) => withBase(`/img/guide/${name}`);
+---
+
+<BlogPostLayout frontmatter={frontmatter}>
+  <h1 data-i18n="post5.h1">How to activate PythonSTB</h1>
+
+  <p data-i18n-html="post5.intro">
+    On first launch PythonSTB shows <strong>NOT AUTHORIZED</strong> — that is normal before activation, not an error.
+    One support payment of <strong>15€ / $17</strong> activates the app for life (the app screen also shows the
+    <strong>Premium Hub</strong> tier from 20€). This guide follows the exact screens you see in the app.
+  </p>
+
+  <figure class="shot" style="max-width:340px; margin:26px auto;">
+    <div class="phone-shot">
+      <img src={img('activation-denied.jpg')} alt="NOT AUTHORIZED access denied screen with Retry Verifying and Activate App buttons" width="640" loading="lazy" data-i18n-alt="post5.alt1" />
+    </div>
+    <figcaption data-i18n-html="post5.caption1"><strong>NOT AUTHORIZED:</strong> the first screen before activation — press ACTIVATE APP for the payment details</figcaption>
+  </figure>
+
+  <h2 data-i18n="post5.s1.t">Press ACTIVATE APP</h2>
+
+  <p data-i18n-html="post5.s1.body">
+    After the splash screen, the app checks its activation and shows ACCESS DENIED. Tap <strong>ACTIVATE APP</strong> to open
+    the payment information. Later, after we confirm your payment, you will come back here and tap <strong>RETRY VERIFYING</strong> instead.
+  </p>
+
+  <h2 data-i18n="post5.s2.t">Copy your two App IDs and the BTC address</h2>
+
+  <p data-i18n-html="post5.s2.body">
+    The ACTIVATION INFORMATION screen shows the lifetime prices and our official email. Tap the boxes to copy them: the
+    <strong>BTC address</strong> box, and the <strong>Email &amp; IDs</strong> box containing <strong>ID1</strong> and <strong>ID2</strong>
+    for this device. Keep both — you need them for the payment and for the email after it.
+  </p>
+
+  <figure class="shot" style="max-width:340px; margin:26px auto;">
+    <div class="phone-shot">
+      <img src={img('activation-info.jpg')} alt="Activation information screen with BTC address box, official email and two App IDs" width="640" loading="lazy" data-i18n-alt="post5.alt2" />
+    </div>
+    <figcaption data-i18n-html="post5.caption2"><strong>ACTIVATION INFORMATION:</strong> prices, BTC address box, and the Email &amp; IDs box (example IDs blurred)</figcaption>
+  </figure>
+
+  <h2 data-i18n="post5.s3.t">Pay 15€ / $17 — three ways</h2>
+
+  <p data-i18n-html="post5.s3.body">
+    Use the three methods on the <a href="/activate/#price">Activate page</a>: pay by card with <strong>Paybis</strong> or
+    <strong>Ramp Network</strong> (Visa, Mastercard, Apple Pay, Google Pay — the BTC is sent to the wallet address you copy
+    from the app), or send BTC directly from your own wallet to that address. Card services show their fee before you pay —
+    make sure the BTC that arrives still covers the full 15€ / $17, and enter a little more if fees reduce it.
+  </p>
+
+  <h3 data-i18n="act.m1.title">Pay by card with Paybis</h3>
+
+  <p data-i18n="act.m1.body">
+    Paybis (since 2014) lets you pay with Visa, Mastercard, Apple Pay, Google Pay or PayPal,
+    and sends the Bitcoin directly to the PythonSTB support wallet you copy from the app.
+  </p>
+
+  <p>
+    <a class="btn btn-primary" style="color:#1a1400;" href="https://paybis.com/" target="_blank" rel="noopener noreferrer">
+      <span data-i18n="act.m1.btn">Buy BTC with Paybis</span> <span aria-hidden="true">→</span>
+    </a>
+  </p>
+
+  <figure class="shot" style="max-width:520px; margin:26px auto;">
+    <img src={img('paybis-buy-widget.jpg')} alt="Paybis buy screen: spend euros, receive Bitcoin" width="840" loading="lazy" data-i18n-alt="act.paybis.alt" />
+    <figcaption data-i18n="act.m1.cap1">The real Paybis buy screen: you spend euros, you receive Bitcoin.</figcaption>
+  </figure>
+
+  <ol>
+    <li><strong data-i18n="act.m1.s1t">Copy from the app first</strong> — <span data-i18n="act.m1.s1b">Open PythonSTB, tap ACTIVATE APP, and copy ID1 + ID2 together with the BTC address box shown there.</span></li>
+    <li><strong data-i18n="act.m1.s2t">Create your free Paybis account</strong> — <span data-i18n="act.m1.s2b">Open Paybis and sign up — verification takes about 2 minutes, and then you can purchase BTC.</span></li>
+    <li><strong data-i18n="act.m1.s3t">Enter amount and your wallet</strong> — <span data-i18n="act.m1.s3b">Spend 15€ / $17, choose Bitcoin, select external wallet and paste the BTC address from the app. Check that “You send crypto” covers the full 15€ / $17 after fees.</span></li>
+    <li><strong data-i18n="act.m1.s4t">Pay by card or wallet</strong> — <span data-i18n="act.m1.s4b">Pay with Visa, Mastercard, Apple Pay, Google Pay or PayPal. The BTC is sent to the wallet within minutes (a first purchase can take longer for security checks).</span></li>
+    <li><strong data-i18n="act.m1.s5t">Email us the proof</strong> — <span data-i18n="act.m1.s5b">Send the Transaction ID + ID1 + ID2 to pythonstb@proton.me. After we confirm, press RETRY VERIFYING in the app.</span></li>
+  </ol>
+
+  <h3 data-i18n="act.m2.title">Pay by card with Ramp Network</h3>
+
+  <p data-i18n="act.m2.body">
+    Ramp works the same way: pay by card, Apple Pay or Google Pay and the Bitcoin is delivered
+    straight to the wallet address you enter. Use Ramp if Paybis is unavailable in your country.
+  </p>
+
+  <p>
+    <a class="btn btn-primary" style="color:#1a1400;" href="https://rampnetwork.com/buy-crypto" target="_blank" rel="noopener noreferrer">
+      <span data-i18n="act.m2.btn">Buy BTC with Ramp Network</span> <span aria-hidden="true">→</span>
+    </a>
+  </p>
+
+  <figure class="shot" style="max-width:520px; margin:26px auto;">
+    <img src={img('ramp-buy-widget.jpg')} alt="Ramp Network: buy directly to any wallet you already use" width="590" loading="lazy" data-i18n-alt="act.ramp.alt" />
+    <figcaption data-i18n="act.m2.cap1">The real Ramp buy screen: pay 17 euros, buy Bitcoin.</figcaption>
+  </figure>
+
+  <ol>
+    <li><strong data-i18n="act.m1.s1t">Copy from the app first</strong> — <span data-i18n="act.m1.s1b">Open PythonSTB, tap ACTIVATE APP, and copy ID1 + ID2 together with the BTC address box shown there.</span></li>
+    <li><strong data-i18n="act.m2.s2t">Create your Ramp account and verify</strong> — <span data-i18n="act.m2.s2b">Open Ramp and sign up. Ramp may ask for identity verification before a card purchase — the exact requirements are shown during checkout.</span></li>
+    <li><strong data-i18n="act.m1.s3t">Enter amount and your wallet</strong> — <span data-i18n="act.m1.s3b">Spend 15€ / $17, choose Bitcoin, select external wallet and paste the BTC address from the app. Check that “You send crypto” covers the full 15€ / $17 after fees.</span></li>
+    <li><strong data-i18n="act.m2.s4t">Pay by card, Apple Pay or Google Pay</strong> — <span data-i18n="act.m2.s4b">Pay with Visa, Mastercard, Apple Pay or Google Pay (bank transfer and PayPal where available). The Bitcoin is delivered to the wallet address you entered — the exact fee is shown before you pay.</span></li>
+    <li><strong data-i18n="act.m1.s5t">Email us the proof</strong> — <span data-i18n="act.m1.s5b">Send the Transaction ID + ID1 + ID2 to pythonstb@proton.me. After we confirm, press RETRY VERIFYING in the app.</span></li>
+  </ol>
+
+  <h3 data-i18n="act.m3.title">Pay BTC from your own wallet</h3>
+
+  <p data-i18n="act.m3.body">
+    Already own Bitcoin? Copy the BTC address in the app (ACTIVATE APP screen), send BTC worth
+    15€ / $17 to it, then email the Transaction ID + ID1 + ID2 to pythonstb@proton.me.
+  </p>
+
+  <ol>
+    <li data-i18n-html="post5.m3.li1"><strong>Copy the address in the app.</strong> Open PythonSTB, tap ACTIVATE APP, and copy the BTC address box — the same address used for card payments.</li>
+    <li data-i18n-html="post5.m3.li2"><strong>Send the amount from your own wallet.</strong> Send BTC worth 15€ / $17 to that address. Double-check the address before sending — crypto payments cannot be reversed.</li>
+    <li data-i18n-html="post5.m3.li3"><strong>Email the proof.</strong> Send the Transaction ID + ID1 + ID2 to pythonstb@proton.me (see the next section).</li>
+  </ol>
+
+  <h2 data-i18n="post5.s4.t">Email us your payment details</h2>
+
+  <p data-i18n-html="post5.s4.body">
+    Send an email to <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> with your payment Transaction ID and both App IDs from this device:
+  </p>
+
+  <pre><code>Subject: PythonSTB Activation
+
+Transaction ID: ............
+ID1: ............
+ID2: ............
+Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
+
+  <h2 data-i18n="post5.s5.t">We confirm — then press RETRY VERIFYING</h2>
+
+  <p data-i18n-html="post5.s5.body">
+    We check the Transaction ID, the amount, and that it was never used before, then add <strong>ID1 + ID2</strong> on our side.
+    Open the app and press <strong>RETRY VERIFYING</strong> (or reopen it): access is granted for life — PipManager, Script Hub
+    and Terminal are ready. There is no code to type into the app.
+  </p>
+
+  <h2 data-i18n="post5.trouble.t">If something goes wrong</h2>
+
+  <ul>
+    <li data-i18n-html="post5.trouble.li1"><strong>Still ACCESS DENIED after paying?</strong> Press RETRY VERIFYING after our confirmation, and make sure the IDs in your email came from <em>this</em> device/installation — IDs are unique per device.</li>
+    <li data-i18n-html="post5.trouble.li2"><strong>BTC has not arrived yet?</strong> A first card purchase can take longer for security checks. Wait a little, keep the Paybis/Ramp receipt, and email us the Transaction ID if it does not arrive.</li>
+    <li data-i18n-html="post5.trouble.li3"><strong>Received slightly less than 15€ after fees?</strong> Contact us before sending the email — we will tell you the exact difference.</li>
+    <li data-i18n-html="post5.trouble.li4"><strong>Pasted the wrong BTC address?</strong> Crypto payments cannot be reversed once sent. Contact us immediately by email or Telegram with the Transaction ID and your IDs so we can check what is possible — but BTC sent to a wrong address usually cannot be recovered.</li>
+  </ul>
+
+  <p data-i18n-html="post5.closing">
+    Questions or a payment problem? Email <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> or reach us on <a href="https://t.me/PythonSTB?direct">Telegram</a>.
+    The full payment guide with pictures for all three methods is on the <a href="/activate/">Activate page</a>.
+  </p>
+</BlogPostLayout>

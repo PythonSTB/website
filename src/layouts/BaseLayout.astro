@@ -1,0 +1,234 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'PythonSTB — Python 3.12 for Android',
+  description = 'PythonSTB brings a full Python 3.12 interpreter to Android, with the PipManager built-in package manager and a large catalog of Android wheels.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070d1a" />
+    <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={withBase('/')}>
+          <img src={withBase('/logo.png')} alt="PythonSTB logo" />
+          <span>
+            <span class="brand-word">PythonSTB</span>
+            <span class="brand-sub" data-i18n="brand.sub">Python 3.12 for Android</span>
+          </span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </label>
+        <nav class="main-nav" aria-label="Main">
+          <a href={withBase('/features/')} data-i18n="nav.features">Features</a>
+          <a href={withBase('/download/')} data-i18n="nav.download">Download</a>
+          <a href={withBase('/activate/')} data-i18n="nav.activate">Activate</a>
+          <a href={withBase('/guides/')} data-i18n="nav.guides">Guides</a>
+          <a href={withBase('/blog/')} data-i18n="nav.blog">Blog</a>
+          <a href={withBase('/license/')} data-i18n="nav.license">License</a>
+          <a class="nav-cta" href={withBase('/download/')} data-i18n="nav.getapp">Get the app</a>
+        </nav>
+        <div class="lang-wrap">
+          <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="langCode">EN</span>
+            <svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu">
+            <button type="button" data-lang-code="en">English <span class="lang-code">EN</span></button>
+            <button type="button" data-lang-code="de">Deutsch <span class="lang-code">DE</span></button>
+            <button type="button" data-lang-code="fr">Français <span class="lang-code">FR</span></button>
+            <button type="button" data-lang-code="es">Español <span class="lang-code">ES</span></button>
+            <button type="button" data-lang-code="pt">Português <span class="lang-code">PT</span></button>
+            <button type="button" data-lang-code="it">Italiano <span class="lang-code">IT</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href={withBase('/')}>
+              <img src={withBase('/logo.png')} alt="PythonSTB logo" />
+              <span>PythonSTB</span>
+            </a>
+            <p data-i18n="footer.blurb">
+              A full Python 3.12 interpreter for Android, with the PipManager
+              built-in package manager and a large catalog of Android wheels
+              for real devices and emulators.
+            </p>
+            <p data-i18n-html="footer.contact">
+              Contact: <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a>
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <a href={withBase('/features/')} data-i18n="nav.features">Features</a>
+            <a href={withBase('/download/')} data-i18n="nav.download">Download</a>
+            <a href={withBase('/activate/')} data-i18n="nav.activate">Activate</a>
+            <a href={withBase('/guides/')} data-i18n="nav.guides">Guides</a>
+            <a href={withBase('/blog/')} data-i18n="nav.blog">Blog</a>
+            <a href={withBase('/license/')} data-i18n="nav.license">License</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.packages">Packages</h4>
+            <a href="https://pythonstb.gitlab.io/pypi312/wheels/" data-i18n="footer.wheelcatalog">Wheel catalog</a>
+            <a href="https://pythonstb.gitlab.io/pypi312/wheels/numpy/">numpy</a>
+            <a href="https://pythonstb.gitlab.io/pypi312/wheels/pandas/">pandas</a>
+            <a href="https://pythonstb.gitlab.io/pypi312/wheels/scipy/">scipy</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.project">Project</h4>
+            <a href={withBase('/features/#about')} data-i18n="footer.about">About PythonSTB</a>
+            <a href={withBase('/guides/#pipmanager')} data-i18n="footer.pipmanager">Using PipManager</a>
+            <a href={withBase('/blog/')} data-i18n="footer.news">News & release notes</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="legal">
+            <img src={withBase('/logo.png')} alt="" />
+            <span>© {year} PythonSTB · Created by RIMI</span>
+          </div>
+          <span>Python is a trademark of the Python Software Foundation.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script define:vars={{ base }}>
+      const LANG_CODES = ['en', 'de', 'fr', 'es', 'pt', 'it'];
+      const BASE = (base || '/').replace(/\/$/, '');
+      let langDict = null;
+
+      function applyLang(code) {
+        if (!langDict) return;
+        const cur = langDict[code] || langDict.en;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (k && cur[k]) el.textContent = cur[k];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const k = el.getAttribute('data-i18n-html');
+          if (k && cur[k]) el.innerHTML = cur[k];
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+          const k = el.getAttribute('data-i18n-alt');
+          if (k && cur[k]) el.setAttribute('alt', cur[k]);
+        });
+        const TITLES = {
+          '/': 'page.home.title',
+          '/features': 'page.features.title',
+          '/download': 'page.download.title',
+          '/activate': 'page.activate.title',
+          '/guides': 'page.guides.title',
+          '/blog': 'page.blog.title',
+          '/blog/welcome-to-pythonstb': 'page.postwelcome.title',
+          '/blog/installing-packages-with-pipmanager': 'page.postpip.title',
+          '/blog/androidstb-bridge-module': 'page.postandroid.title',
+          '/blog/background-sessions': 'page.postbg.title',
+          '/license': 'page.license.title',
+        };
+        let path = window.location.pathname.replace(/\/$/, '') || '/';
+        if (BASE !== '/' && path.startsWith(BASE)) path = path.slice(BASE.length) || '/';
+        const titleKey = TITLES[path];
+        if (titleKey && cur[titleKey]) document.title = cur[titleKey];
+        document.documentElement.lang = code;
+        const label = document.getElementById('langCode');
+        if (label) label.textContent = code.toUpperCase();
+        document.querySelectorAll('[data-lang-code]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-lang-code') === code);
+        });
+        // Fixed-size CTA: shrink only the text when a translation is longer
+        const cta = document.querySelector('.nav-cta');
+        if (cta) {
+          cta.style.fontSize = '';
+          let fs = 14;
+          while (cta.scrollWidth > cta.clientWidth && fs > 11) {
+            fs -= 0.5;
+            cta.style.fontSize = fs + 'px';
+          }
+        }
+        try { localStorage.setItem('pythonstb_lang', code); } catch (e) {}
+      }
+
+      const langBtn = document.getElementById('langBtn');
+      const langMenu = document.getElementById('langMenu');
+      if (langBtn && langMenu) {
+        langBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const open = langMenu.classList.toggle('open');
+          langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', (ev) => {
+          if (!langMenu.contains(ev.target)) {
+            langMenu.classList.remove('open');
+            langBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape') {
+            langMenu.classList.remove('open');
+            langBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        langMenu.querySelectorAll('[data-lang-code]').forEach((b) => {
+          b.addEventListener('click', () => {
+            applyLang(b.getAttribute('data-lang-code'));
+            langMenu.classList.remove('open');
+            langBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+        document.querySelectorAll('img.hero-video[data-poster]').forEach((im) => { im.src = im.getAttribute('data-poster'); });
+      }
+
+      window.addEventListener('resize', () => {
+        if (langDict) applyLang(document.documentElement.lang || 'en');
+      });
+
+      fetch(BASE + '/lang/languages.json')
+        .then((r) => r.json())
+        .then((d) => {
+          langDict = d;
+          let saved = 'en';
+          try { saved = localStorage.getItem('pythonstb_lang') || 'en'; } catch (e) {}
+          if (!LANG_CODES.includes(saved)) saved = 'en';
+          applyLang(saved);
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

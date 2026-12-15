@@ -1,0 +1,51 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+const frontmatter = {
+  title: 'Welcome to the PythonSTB blog',
+  description: 'What PythonSTB is, why Android wheels matter, and how this site will be used for news and guides.',
+  date: '2026-12-12',
+};
+---
+
+<BlogPostLayout frontmatter={frontmatter}>
+  <h1 data-i18n="post1.h1">Welcome to the PythonSTB blog</h1>
+
+  <p data-i18n="post1.intro">
+    This blog is the news corner of the PythonSTB project: release notes, new-package
+    announcements, and short practical guides for running Python on Android.
+  </p>
+
+  <h2 data-i18n="post1.what.t">What is PythonSTB?</h2>
+
+  <p data-i18n-html="post1.what.body">
+    PythonSTB is an Android app with a <strong>full Python 3.12 interpreter</strong> embedded in it.
+    Instead of remote servers or tiny scripting toy environments, you get the real
+    CPython on your phone, tablet, or emulator — and you run your scripts directly
+    on the device.
+  </p>
+
+  <h2 data-i18n="post1.why.t">Why Android wheels?</h2>
+
+  <p data-i18n="post1.why.body1">
+    Most Python packages you know from PyPI ship wheels for desktop operating
+    systems. Android is different: native packages (numpy, scipy, cryptography,
+    opencv and friends) must be cross-built for Android, with the right
+    architecture tags for real devices (`arm64_v8a`) and emulators (`x86_64`).
+  </p>
+
+  <p data-i18n="post1.why.body2">
+    That is what the PythonSTB catalog is: a PEP 503 simple repository of
+    Android wheels, built and tested package by package.
+  </p>
+
+  <h2 data-i18n="post1.follow.t">How to follow along</h2>
+
+  <ul>
+    <li data-i18n="post1.follow.li1">New package releases will be announced here.</li>
+    <li data-i18n-html="post1.follow.li2">Practical tips (like the <a href="/blog/installing-packages-with-pipmanager/">PipManager guide</a>) will live on this blog and in the <a href="/guides/">Guides</a> section.</li>
+    <li data-i18n-html="post1.follow.li3">The full package list always lives in the <a href="https://pythonstb.gitlab.io/pypi312/wheels/">wheel catalog</a>.</li>
+  </ul>
+
+  <p data-i18n="post1.closing">Thanks for stopping by — now go install something.</p>
+</BlogPostLayout>

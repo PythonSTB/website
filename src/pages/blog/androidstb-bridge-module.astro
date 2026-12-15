@@ -1,0 +1,321 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+const frontmatter = {
+  title: 'androidstb bridge module package',
+  description: 'What the built-in androidstb bridge module provides, how to import it in any PythonSTB script, and how to call Android, Pip and Screen — with complete examples.',
+  date: '2026-12-12',
+};
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+const img = (name: string) => withBase(`/img/guide/${name}`);
+---
+
+<BlogPostLayout frontmatter={frontmatter}>
+  <h1 data-i18n="post3.h1">androidstb bridge module package</h1>
+
+  <p data-i18n-html="post3.intro">
+    <code>androidstb</code> is PythonSTB's built-in <strong>Android bridge module</strong>, created by Rimi.
+    It is part of the app itself — there is nothing to download and nothing to install with pip.
+    From any script running inside PythonSTB, <code>import androidstb</code> gives your Python code a
+    direct line to Android: device information, battery, network, native dialogs, sound and
+    text-to-speech, package management from code, and more. This guide explains what it is,
+    how to import it, and how to call every part of it.
+  </p>
+
+  <h2 data-i18n="post3.what.t">First: what is androidstb?</h2>
+
+  <p data-i18n="post3.what.body1">
+    Plain Python on Android cannot ask the system for the battery level, the Wi-Fi name, or the
+    device model — those live on the Android side of the app. androidstb is the bridge between
+    the two worlds: your Python code calls a method, the bridge passes the request to the
+    Android side of PythonSTB, and the real value comes back into your script.
+  </p>
+
+  <p data-i18n-html="post3.what.body2">
+    Because the bridge lives <strong>inside the PythonSTB app</strong>, androidstb only works in scripts
+    executed by PythonSTB — in the <strong>Terminal</strong> and through <strong>Script Hub</strong>. That is also why
+    there is no separate download: the module is already there the moment you import it.
+  </p>
+
+  <figure class="shot" style="max-width:340px; margin:26px auto;">
+    <div class="phone-shot">
+      <span class="live-badge"><span class="pulse"></span> <span data-i18n="guide.live">LIVE DEMO</span></span>
+      <img src={img('androidstb-demo.gif')} alt="Live animation: importing androidstb in the terminal and reading device brand, battery level and network status" width="480" loading="lazy" data-i18n-alt="post3.alt1" />
+    </div>
+    <figcaption data-i18n-html="post3.caption1"><strong>Live recording</strong> from the real app: importing androidstb and reading brand, battery and network status</figcaption>
+  </figure>
+
+  <h2 data-i18n="post3.start.t">Getting started in three steps</h2>
+
+  <ol>
+    <li data-i18n-html="post3.start.li1">Open the <strong>Terminal</strong> in PythonSTB — or put the lines below into any script and run it from Script Hub.</li>
+    <li data-i18n-html="post3.start.li2">Import the module: <code>import androidstb</code></li>
+    <li data-i18n-html="post3.start.li3">Explore the built-in help: <code>androidstb.help()</code> shows the overview, while <code>Android.help()</code>, <code>Pip.help()</code> and <code>Screen.help()</code> list every method of each class.</li>
+  </ol>
+
+  <pre><code>import androidstb
+from androidstb import Android, Pip, Screen
+
+androidstb.help()   # Android(), Pip(), restart() overview
+Android.help()      # every Android method, listed
+Pip.help()          # every package method, listed
+Screen.help()       # terminal screen helpers</code></pre>
+
+  <h2 data-i18n="post3.styles.t">Two ways to call it</h2>
+
+  <p data-i18n-html="post3.styles.body1">
+    The <code>Android</code> class has a built-in default instance, so you can call its methods directly
+    on the class — no object needed:
+  </p>
+
+  <pre><code>from androidstb import Android
+
+print(Android.getBrand())          # e.g. google
+print(Android.getBatteryLevel())   # e.g. 90.0
+print(Android.isNetworkConnected())# True / False</code></pre>
+
+  <p data-i18n-html="post3.styles.body2">
+    Or create your own object — the style most scripts use, often named <code>DROID</code>:
+  </p>
+
+  <pre><code>import androidstb
+
+DROID = androidstb.Android()
+print(DROID.getModel())
+print(DROID.getOsRelease())</code></pre>
+
+  <p data-i18n-html="post3.styles.body3">
+    The module also provides shortcuts: <code>androidstb.restart()</code>, <code>androidstb.running_pkg()</code> and
+    <code>androidstb.check_debuggers()</code> — covered below.
+  </p>
+
+  <h2 data-i18n="post3.device.t">Device information</h2>
+
+  <p data-i18n="post3.device.body">
+    Ask Android about the device, battery, memory, storage, network and identity — every getter
+    returns the real current value.
+  </p>
+
+  <pre><code># Battery
+Android.isCharging()
+Android.getBatteryLevel()      # 0–100
+Android.getBatteryHealth()
+Android.getBatteryVoltage()
+Android.getBatteryTemp()
+
+# Memory &amp; storage
+Android.getRamAvail()
+Android.getRamTotal()
+Android.isLowRamDevice()
+Android.getInternalStorageAvail()
+Android.getInternalStorageTotal()
+Android.getExternalStorageState()
+
+# Network &amp; Wi-Fi
+Android.isNetworkConnected()
+Android.getNetworkType()
+Android.getIpV4()
+Android.getWifiSsid()
+Android.getWifiLinkSpeed()
+Android.getWifiConnectionInfo()
+Android.getSimOperator()
+Android.getSimOperatorName()
+Android.getNetworkOperator()
+Android.getNetworkOperatorName()
+Android.getSimCountryIso()
+Android.isVpnOn()
+Android.setDns("1.1.1.1,8.8.8.8")   # comma-separated DNS list
+
+# Device identity &amp; system
+Android.getBrand()
+Android.getModel()
+Android.getDevice()
+Android.getBoard()
+Android.getHardware()
+Android.getManufacturer()
+Android.getFingerprint()
+Android.getOsRelease()
+Android.getOsSdkInt()
+Android.getAndroidId()
+Android.getSerialId()
+Android.getTimezone()
+Android.getAppPackage()
+Android.getUptimeMs()</code></pre>
+
+  <p data-i18n-html="post3.device.all">
+    Want everything at once? <code>Android.device_info()</code> returns a JSON string with every value,
+    and <code>Android.to_dict()</code> returns the same data as a Python dictionary:
+  </p>
+
+  <pre><code>info = Android.device_info()
+print(info)
+
+data = Android.to_dict()
+print(data["getBrand"], data["getBatteryLevel"])</code></pre>
+
+  <h2 data-i18n="post3.dialogs.t">Native dialogs from Python</h2>
+
+  <p data-i18n="post3.dialogs.body">
+    Show real Android dialogs from your script — progress bars for long work, and choice dialogs
+    when your script needs a decision from the user.
+  </p>
+
+  <figure class="shot" style="max-width:340px; margin:26px auto;">
+    <div class="phone-shot">
+      <img src={img('androidstb-dialog.jpg')} alt="Horizontal progress dialog shown by a PythonSTB script while downloading" width="720" loading="lazy" data-i18n-alt="post3.alt2" />
+    </div>
+    <figcaption data-i18n-html="post3.caption2"><strong>Real app:</strong> a horizontal progress dialog driven by a running script</figcaption>
+  </figure>
+
+  <h3 data-i18n="post3.dialogs.prog.t">Progress dialogs</h3>
+
+  <pre><code>import androidstb, time
+
+DROID = androidstb.Android()
+DROID.dialogCreateHorizontalProgress(
+    title="Working…", message="Please wait", maxProgress=100)
+
+for percent in range(0, 101, 10):
+    DROID.dialogSetCurrentProgress(percent)
+    time.sleep(0.2)
+
+DROID.dialogDismiss()</code></pre>
+
+  <ul>
+    <li data-i18n-html="post3.dialogs.prog.li1"><code>dialogCreateHorizontalProgress(title, message, maxProgress)</code> — bar dialog. <code>dialogCreateCircleProgress(...)</code> — the same as a circle.</li>
+    <li data-i18n-html="post3.dialogs.prog.li2"><code>dialogSetCurrentProgress(n)</code> moves it, <code>dialogSetMaxProgress(n)</code> changes the maximum, <code>dialogDismiss()</code> closes it — always dismiss when the work ends, even on error.</li>
+  </ul>
+
+  <h3 data-i18n="post3.dialogs.pick.t">Choice dialogs</h3>
+
+  <pre><code>DROID.dialogSetTwoButtons("Question", "Do you want to continue?", ("Yes", "No"))
+answer = DROID.dialogGetResponse()
+print(answer.get('which'))     # the user's choice
+DROID.dialogDismiss()
+
+DROID.dialogSetListButtons("Choose", "Pick one method", ["Start Job 1", "Start Job 2"])
+choice = DROID.dialogGetResponse()
+print(choice.get('item'))      # the chosen item
+DROID.dialogDismiss()</code></pre>
+
+  <ul>
+    <li data-i18n-html="post3.dialogs.pick.li1"><code>dialogSetTwoButtons(title, message, buttons)</code> needs a <strong>tuple</strong> of at most 2 buttons; <code>dialogSetListButtons(title, message, buttons)</code> needs a <strong>list</strong> of at most 5. Wrong types raise <code>TypeError</code>, too many raise <code>ValueError</code>.</li>
+    <li data-i18n-html="post3.dialogs.pick.li2"><code>dialogGetResponse()</code> blocks until the user answers and returns an int-like response: <code>.get('item')</code> for list choices, <code>.get('which')</code> for buttons — or index it with <code>response['item']</code>.</li>
+  </ul>
+
+  <h2 data-i18n="post3.sound.t">Sound, speech and small helpers</h2>
+
+  <pre><code>Android.ttsSpeak("Hello from PythonSTB")  # text-to-speech
+Android.playSound("/sdcard/Music/my_sound.mp3")  # play an .mp3 file by path
+Android.playSound(BASE64_SOUND_CODE)  # or play a Base64-encoded sound
+androidstb.restart()                      # restart the current process
+print(androidstb.running_pkg())           # running app packages
+print(androidstb.check_debuggers())       # active debugger processes</code></pre>
+
+  <ul>
+    <li data-i18n-html="post3.sound.note"><code>playSound(...)</code> plays an <strong>.mp3 sound</strong>: pass the file's path as the argument — <code>Android.playSound(PATH_OF_MP3)</code> — or pass the sound itself as a <strong>Base64-encoded string</strong> — <code>Android.playSound(BASE64_SOUND_CODE)</code>.</li>
+  </ul>
+
+  <h2 data-i18n="post3.usage.t">Usage-access permission, guided</h2>
+
+  <p data-i18n-html="post3.usage.body">
+    Some device information needs Android's usage-access permission. <code>Android.guideUsageAccess()</code>
+    walks the user there step by step and returns a code each call —
+    <code>STEP_TRIGGER_ONCE</code> or <code>STEP_ALLOW_RESTRICTED</code> first, then <code>STEP_USAGE_ENABLE</code>, finally <code>GRANTED</code>.
+    Call it again after each user step until it returns <code>GRANTED</code>:
+  </p>
+
+  <pre><code>result = Android.guideUsageAccess()
+print(result)   # STEP_… or GRANTED
+
+print(Android.hasUsageStatsPermission())
+print(Android.getRestrictedSettingsState())</code></pre>
+
+  <h2 data-i18n="post3.pip.t">Pip from code</h2>
+
+  <p data-i18n-html="post3.pip.body">
+    The <code>Pip</code> class manages packages from inside your script, using the same PipManager engine
+    and catalog behind the scenes. Every method accepts several packages and pip flags at once:
+  </p>
+
+  <pre><code>from androidstb import Pip
+
+Pip.install("requests")
+Pip.install("numpy", "pandas")        # several at once
+Pip.upgrade("requests")
+Pip.reinstall("numpy")                # force a fresh copy
+Pip.uninstall("requests")
+
+Pip.install_silent("rich")            # same, without visible output
+Pip.upgrade_silent("rich")
+Pip.reinstall_silent("rich")
+Pip.uninstall_silent("rich")
+
+print(Pip.is_package_installed("requests"))
+print(Pip.package_version("requests"))
+print(Pip.installed_pkgs())           # full list, or one package
+print(Pip.current_pip_version())</code></pre>
+
+  <ul>
+    <li data-i18n-html="post3.pip.li1"><code>Pip.run("install", ..., capture=True)</code> returns the captured result instead of streaming it; <code>silent=True</code> works on any command.</li>
+    <li data-i18n-html="post3.pip.li2"><code>Pip.installpip()</code> updates pip itself (optionally <code>installpip("26.2.1")</code> for a specific version). Safety guards refuse old/downgraded pip versions and refuse to uninstall pip.</li>
+    <li data-i18n-html="post3.pip.li3">After uninstalling, the module purges the package from Python's cache and cleans leftover files — checks like <code>is_package_installed</code> always read the real filesystem.</li>
+  </ul>
+
+  <h2 data-i18n="post3.screen.t">Screen helpers for Terminal scripts</h2>
+
+  <pre><code>from androidstb import Screen
+
+Screen.clear()             # clear the terminal screen
+Screen.hide_cursor()       # hide the cursor…
+Screen.flush_line("Working…")  # …overwrite one line live…
+Screen.show_cursor()       # …and show the cursor again</code></pre>
+
+  <p data-i18n-html="post3.screen.body">
+    <code>flush_line(text)</code> requires its argument — calling it with nothing raises <code>TypeError</code>.
+    Together these are perfect for live status lines in long-running Terminal scripts.
+  </p>
+
+  <h2 data-i18n="post3.example.t">A complete example script</h2>
+
+  <pre><code>import time
+import androidstb
+from androidstb import Android, Pip
+
+DROID = androidstb.Android()
+
+print("Device:", Android.getBrand(), Android.getModel())
+print("Battery:", Android.getBatteryLevel(), "%")
+print("Network connected:", Android.isNetworkConnected())
+
+if not Pip.is_package_installed("rich"):
+    DROID.dialogCreateCircleProgress(
+        "Installing", "rich — please wait…", 100)
+    Pip.install_silent("rich")
+    DROID.dialogDismiss()
+print("rich version:", Pip.package_version("rich"))
+
+DROID.dialogSetTwoButtons("Done", "Show device info?", ("Yes", "No"))
+if DROID.dialogGetResponse().get('which'):
+    print(Android.device_info())
+DROID.dialogDismiss()
+Android.ttsSpeak("Androidstb example finished")</code></pre>
+
+  <h2 data-i18n="post3.good.t">Good practices &amp; troubleshooting</h2>
+
+  <ul>
+    <li data-i18n-html="post3.good.li1"><strong>Run it inside PythonSTB.</strong> androidstb talks to the app's Android side — outside the Terminal or Script Hub there is no bridge to talk to.</li>
+    <li data-i18n-html="post3.good.li2"><strong>Check for bridge errors.</strong> If a call returns a string starting with <code>Bridge Error:</code>, the Android side did not answer — reopen the Terminal or rerun the script inside the app.</li>
+    <li data-i18n-html="post3.good.li3"><strong>Always dismiss dialogs.</strong> Wrap dialog work so <code>dialogDismiss()</code> runs even when something fails — your screen stays clean.</li>
+    <li data-i18n-html="post3.good.li4"><strong>Ask for help inside the app.</strong> <code>androidstb.help()</code>, <code>Android.help()</code>, <code>Pip.help()</code> and <code>Screen.help()</code> always show the current method list.</li>
+    <li data-i18n-html="post3.good.li5"><strong>Permissions where needed.</strong> Advanced usage statistics need the usage-access permission — <code>guideUsageAccess()</code> guides the user through it.</li>
+    <li data-i18n-html="post3.good.li6"><strong>Your code stays yours.</strong> androidstb is the bridge; the scripts you write with it belong to you — see the <a href="/license/">license</a> for the app's terms and <a href="/activate/">activation</a> for keeping the project alive.</li>
+  </ul>
+
+  <p data-i18n-html="post3.closing">
+    That is androidstb: one import, and your Python scripts can finally see and use the Android
+    device they run on. Open the Terminal, type <code>import androidstb</code>, and try it right now.
+  </p>
+</BlogPostLayout>

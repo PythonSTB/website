@@ -1,0 +1,127 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+const frontmatter = {
+  title: 'How to navigate from session to session',
+  description: 'Leave a terminal process running in the background, start a new one without stopping it, switch between open sessions, and stop them one by one or all at once — with a live demo.',
+  date: '2026-12-12',
+};
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+const img = (name: string) => withBase(`/img/guide/${name}`);
+---
+
+<BlogPostLayout frontmatter={frontmatter}>
+  <h1 data-i18n="post4.h1">How to navigate from session to session</h1>
+
+  <p data-i18n-html="post4.intro">
+    Every terminal window in PythonSTB is its own live process — a <strong>CORE</strong>
+    (<code>TERMINAL CORE 1</code>, <code>2</code>, …). You never have to stop what you are doing to start something new:
+    leave a session running <strong>in the background</strong>, open another terminal beside it, jump back and forth
+    between open sessions, and stop them one by one — or all at once — whenever you are done.
+    This guide walks through the whole flow, exactly as shown in the live recording below.
+  </p>
+
+  <figure class="shot" style="max-width:340px; margin:26px auto;">
+    <div class="phone-shot">
+      <span class="live-badge"><span class="pulse"></span> <span data-i18n="guide.live">LIVE DEMO</span></span>
+      <img src={img('bg-sessions-demo.gif')} alt="Live animation: leaving a terminal session in the background, opening new cores, switching sessions and stopping all processes" width="480" loading="lazy" data-i18n-alt="post4.alt1" />
+    </div>
+    <figcaption data-i18n-html="post4.caption1"><strong>Live recording</strong> from the real app: background a session, open new cores, switch sessions, then stop everything</figcaption>
+  </figure>
+
+  <h2 data-i18n="post4.dialog.t">The PROCESS OPTIONS dialog</h2>
+
+  <p data-i18n-html="post4.dialog.body">
+    Press <strong>Back</strong> to leave a terminal and PythonSTB asks what should happen to the running process.
+    One detail to know: if the keyboard is open, the first Back only closes the keyboard —
+    press <strong>Back again</strong> and the <strong>PROCESS OPTIONS</strong> dialog appears with three choices:
+  </p>
+
+  <figure class="shot" style="max-width:340px; margin:26px auto;">
+    <div class="phone-shot">
+      <img src={img('sessions-dialog.jpg')} alt="PROCESS OPTIONS dialog with Run in Background, Stop only this Process and Stop All Processes buttons" width="720" loading="lazy" data-i18n-alt="post4.alt2" />
+    </div>
+    <figcaption data-i18n-html="post4.caption2"><strong>PROCESS OPTIONS:</strong> three choices — run in background, stop only this one, or stop all processes</figcaption>
+  </figure>
+
+  <ul>
+    <li data-i18n-html="post4.dialog.li1"><strong>Run in Background</strong> (green) — leave the current process running and return to the home screen. The session keeps its state: variables, history, and anything it is doing.</li>
+    <li data-i18n-html="post4.dialog.li2"><strong>Stop only this Process</strong> (blue) — close only the session you are in right now. Every other open session keeps running in the background.</li>
+    <li data-i18n-html="post4.dialog.li3"><strong>Stop All Processes</strong> (red) — stop every running process at once and return home with the core off.</li>
+    <li data-i18n-html="post4.dialog.li4"><strong>Cancel</strong> — stay exactly where you are; nothing changes.</li>
+  </ul>
+
+  <h2 data-i18n="post4.steps.t">Step by step, as in the recording</h2>
+
+  <ol>
+    <li data-i18n-html="post4.steps.li1"><strong>Open a terminal and work.</strong> Tap <strong>TERMINAL</strong>, type two lines — for example <code>print(111)</code> and <code>print(222)</code>.</li>
+    <li data-i18n-html="post4.steps.li2"><strong>Press Back twice.</strong> First Back closes the keyboard, second Back opens <strong>PROCESS OPTIONS</strong>.</li>
+    <li data-i18n-html="post4.steps.li3"><strong>Tap “Run in Background”.</strong> You land on the home screen — notice the <code>&gt;3&lt;</code> badge on TERMINAL and the green <strong>PYTHON CORE ON</strong> footer: your session is alive behind the scenes.</li>
+    <li data-i18n-html="post4.steps.li4"><strong>Open a new terminal.</strong> Tap <strong>TERMINAL</strong> again, then the blue <strong>+</strong> in the header to start a fresh core beside the running one. Type <code>print(333)</code>.</li>
+    <li data-i18n-html="post4.steps.li5"><strong>Back twice → “Stop only this Process”.</strong> The new core closes; the first session is still running untouched in the background.</li>
+    <li data-i18n-html="post4.steps.li6"><strong>Open another new terminal</strong> the same way (<strong>TERMINAL</strong>, then <strong>+</strong>).</li>
+    <li data-i18n-html="post4.steps.li7"><strong>Tap the session title</strong> (<code>TERMINAL CORE n ▾</code>) at the top — the <strong>OPEN SESSIONS</strong> menu lists everything currently running.</li>
+    <li data-i18n-html="post4.steps.li8"><strong>Finish with “Stop All Processes”.</strong> Back out to the dialog and tap the red button: every session stops and the home footer returns to <strong>PYTHON CORE OFF</strong>.</li>
+  </ol>
+
+  <h2 data-i18n="post4.menu.t">The OPEN SESSIONS menu</h2>
+
+  <p data-i18n="post4.menu.body">
+    Tap the session title in the terminal header at any time to see all open sessions at once.
+    Each one shows RUNNING in green; the highlighted name is the session you are in.
+    Tap any other name to jump straight into that session — its history and variables are exactly
+    as you left them. The red ✕ beside a session closes only that one.
+  </p>
+
+  <figure class="shot" style="max-width:340px; margin:26px auto;">
+    <div class="phone-shot">
+      <img src={img('sessions-menu.jpg')} alt="OPEN SESSIONS menu listing TERMINAL CORE 1 and TERMINAL CORE 2, both RUNNING" width="720" loading="lazy" data-i18n-alt="post4.alt3" />
+    </div>
+    <figcaption data-i18n-html="post4.caption3"><strong>OPEN SESSIONS:</strong> every running core at a glance — tap a name to switch, ✕ to close just that one</figcaption>
+  </figure>
+
+  <h2 data-i18n="post4.scripts.t">The same flow works for Script Hub scripts</h2>
+
+  <p data-i18n-html="post4.scripts.body1">
+    This is not only a Terminal feature. It does not matter whether you start an interactive
+    <strong>Terminal</strong> core or run your own script from <strong>Script Hub</strong> — every running process is managed
+    the same way. Press <strong>Back</strong> while a script is running and the same
+    <strong>PROCESS OPTIONS</strong> dialog appears: <strong>Run in Background</strong> leaves the script's process
+    running while you go and do something else, <strong>Stop only this Process</strong> stops just that script,
+    and <strong>Stop All Processes</strong> stops everything at once. The title menu at the top lists your
+    running scripts and terminals together, so you always know — and can switch between — everything that is alive.
+  </p>
+
+  <p data-i18n="post4.scripts.body2">
+    And Script Hub is more flexible than it looks: with the Python runtime core, you can execute
+    three kinds of files directly from Script Hub:
+  </p>
+
+  <ul>
+    <li data-i18n-html="post4.scripts.li1"><strong>.py files</strong> — ordinary Python scripts, run exactly as written.</li>
+    <li data-i18n-html="post4.scripts.li2"><strong>.pyc files</strong> — pre-compiled Python bytecode, executed directly without recompiling.</li>
+    <li data-i18n-html="post4.scripts.li3"><strong>.so files</strong> — native Python extension modules (built for your device's architecture, arm64_v8a or x86_64), loaded and executed directly — the same way the app's own built-in bridge module runs.</li>
+  </ul>
+
+  <p data-i18n="post4.scripts.body3">
+    So whether it is a Terminal core, a .py script, a .pyc file, or a .so module: start it, press Back,
+    and choose — background it and keep working, stop only it, or stop everything. One flow for every process.
+  </p>
+
+  <h2 data-i18n="post4.why.t">Why this matters</h2>
+
+  <ul>
+    <li data-i18n-html="post4.why.li1"><strong>Keep long work running.</strong> Leave a download, calculation, or monitoring script running in one core while you experiment freely in another.</li>
+    <li data-i18n-html="post4.why.li2"><strong>Nothing is lost when you switch.</strong> Each session keeps its own variables and history — come back minutes later and continue exactly where you left off.</li>
+    <li data-i18n-html="post4.why.li3"><strong>Stop cleanly.</strong> Close just the session you finished with “Stop only this Process”, or clear everything at once with “Stop All Processes” — no orphan processes left behind.</li>
+    <li data-i18n-html="post4.why.li4"><strong>New core in one tap.</strong> The blue <strong>+</strong> in the terminal header always starts a fresh session beside the running ones.</li>
+  </ul>
+
+  <p data-i18n-html="post4.closing">
+    That is the whole system: <strong>Back</strong> decides the fate of the current process, <strong>+</strong> starts a new one,
+    and the <strong>session title</strong> at the top always shows — and switches — everything you have open.
+    Try it now in your Terminal: type two lines, press Back twice, and send your first session to the background.
+  </p>
+</BlogPostLayout>

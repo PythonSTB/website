@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+
+// Blog posts are Markdown files in src/pages/blog/.
+// To publish a new post: add a .md file there and add one entry below.
+const posts = [
+  {
+    href: '/blog/activating-pythonstb/',
+    title: 'How to activate PythonSTB',
+    titleKey: 'blog.p5.title',
+    date: 'December 13, 2026',
+    dateKey: 'blog.p5.date',
+    excerpt: 'From NOT AUTHORIZED to a lifetime license: copy your two App IDs, pay 15€ / $17 by card or BTC, email the proof, and press RETRY VERIFYING.',
+    excerptKey: 'blog.p5.excerpt',
+  },
+  {
+    href: '/blog/welcome-to-pythonstb/',
+    title: 'Welcome to the PythonSTB blog',
+    titleKey: 'blog.p1.title',
+    date: 'December 12, 2026',
+    dateKey: 'blog.p1.date',
+    excerpt: 'What PythonSTB is, why Android wheels matter, and how this site will be used for news and guides.',
+    excerptKey: 'blog.p1.excerpt',
+  },
+  {
+    href: '/blog/installing-packages-with-pipmanager/',
+    title: 'Installing packages with PipManager',
+    titleKey: 'blog.p2.title',
+    date: 'December 12, 2026',
+    dateKey: 'blog.p2.date',
+    excerpt: 'Type a name, press Install. A short tour of the PipManager options every PythonSTB user should know.',
+    excerptKey: 'blog.p2.excerpt',
+  },
+  {
+    href: '/blog/androidstb-bridge-module/',
+    title: 'androidstb bridge module package',
+    titleKey: 'blog.p3.title',
+    date: 'December 12, 2026',
+    dateKey: 'blog.p3.date',
+    excerpt: 'Import androidstb inside any PythonSTB script: device info, battery, network, native dialogs, sound and Pip — every function explained step by step.',
+    excerptKey: 'blog.p3.excerpt',
+  },
+  {
+    href: '/blog/background-sessions/',
+    title: 'How to navigate from session to session',
+    titleKey: 'blog.p4.title',
+    date: 'December 12, 2026',
+    dateKey: 'blog.p4.date',
+    excerpt: 'Leave a terminal process running in the background, start a new one without stopping it, switch between sessions, and stop them one by one or all at once — live demo inside.',
+    excerptKey: 'blog.p4.excerpt',
+  },
+];
+---
+
+<BaseLayout title="Blog — PythonSTB" description="News, release notes and guides from the PythonSTB project.">
+  <div class="container">
+    <div class="page-head">
+      <span class="eyebrow-label" data-i18n="nav.blog">Blog</span>
+      <h1 data-i18n="blog.title">News & guides</h1>
+      <p data-i18n="blog.lead">Release notes, new-package announcements, and practical tips for running Python on Android.</p>
+    </div>
+
+    <section class="block">
+      <div class="post-list">
+        {posts.map((post) => (
+          <article class="post-item">
+            <div class="post-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span data-i18n={post.dateKey}>{post.date}</span>
+            </div>
+            <h3>
+              <a href={withBase(post.href)}>
+                <span data-i18n={post.titleKey}>{post.title}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </h3>
+            <p data-i18n={post.excerptKey}>{post.excerpt}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

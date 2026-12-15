@@ -1,0 +1,467 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+const img = (name: string) => withBase(`/img/guide/${name}`);
+---
+
+<BaseLayout title="Guides — PythonSTB — The Complete Manual" description="The complete PythonSTB manual: Terminal, Script Hub and file explorer, PipManager single and multi installs, settings and pro tips — with real app screenshots and live animations.">
+  <div class="container">
+    <div class="page-head">
+      <span class="eyebrow-label" data-i18n="guide.eyebrow">Guides · The complete manual</span>
+      <h1 data-i18n-html="guide.title">Everything PythonSTB can do,<br />step by step</h1>
+      <p data-i18n="guide.lead">
+        The full tour of the app: the Terminal, Script Hub with its built-in file
+        explorer, and PipManager — with real screenshots from the app and live
+        animations recorded on a real device.
+      </p>
+      <nav class="toc" aria-label="Guide sections">
+        <a href="#meet" data-i18n="guide.toc.meet">Meet PythonSTB</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#script-hub">Script Hub</a>
+        <a href="#pipmanager">PipManager</a>
+        <a href="#first-script" data-i18n="guide.toc.first">Your first script</a>
+        <a href="#from-code" data-i18n="guide.toc.fromcode">From code</a>
+        <a href="#settings" data-i18n="guide.toc.settings">Settings & tips</a>
+      </nav>
+    </div>
+
+    <!-- ============ 1. MEET PYTHONSTB ============ -->
+    <section class="block" id="meet">
+      <span class="eyebrow-label" data-i18n="guide.s1.eyebrow">1 · Meet PythonSTB</span>
+      <h2 data-i18n="guide.s1.title">One app, three superpowers</h2>
+      <p class="sub" data-i18n="guide.s1.sub">
+        PythonSTB is a full Python 3.12 engine for Android. Everything happens from the
+        three big buttons on the home screen — plus a settings gear underneath.
+      </p>
+
+      <div class="media-row">
+        <div>
+          <div class="grid" style="gap:14px;">
+            <div class="card" style="display:flex; gap:18px; align-items:flex-start;">
+              <span class="icon-tile green" style="margin:0; flex:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </span>
+              <div>
+                <h3 style="margin-top:4px;">TERMINAL — Python 3.12 Rimi Core</h3>
+                <p data-i18n="guide.s1.c1.body">An interactive Python console. Type code, press Enter, see the result instantly. Open as many cores (sessions) as you like.</p>
+              </div>
+            </div>
+            <div class="card" style="display:flex; gap:18px; align-items:flex-start;">
+              <span class="icon-tile yellow" style="margin:0; flex:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <div>
+                <h3 style="margin-top:4px;">SCRIPT HUB — Manage & Execute PY Files</h3>
+                <p data-i18n-html="guide.s1.c2.body">Your script library with a built-in file explorer. Add <span class="inline-code">.py</span> files from anywhere on the device and run them from the list.</p>
+              </div>
+            </div>
+            <div class="card" style="display:flex; gap:18px; align-items:flex-start;">
+              <span class="icon-tile blue" style="margin:0; flex:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <div>
+                <h3 style="margin-top:4px;">PIP MANAGER — Python Package Installation</h3>
+                <p data-i18n="guide.s1.c3.body">Install Python packages by typing their names. One package, or many at once, with live pip output.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="shot">
+          <div class="phone-shot">
+            <img src={img('home.jpg')} alt="PythonSTB home screen with Terminal, Script Hub and Pip Manager buttons" data-i18n-alt="guide.s1.alt" width="640" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s1.caption"><strong>Real app:</strong> the PythonSTB home screen (v1.8.0, x86_64 emulator build shown)</figcaption>
+        </figure>
+      </div>
+
+      <div class="note tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span data-i18n-html="guide.s1.note">
+          <strong>“PYTHON CORE OFF” in red?</strong> That just means the engine hasn't started on this
+          launch yet. Tap <strong>TERMINAL</strong> once and the core boots — the footer turns green
+          (<strong>PYTHON CORE ON</strong>) and everything is ready.
+        </span>
+      </div>
+    </section>
+
+    <!-- ============ 2. TERMINAL ============ -->
+    <section class="block" id="terminal">
+      <span class="eyebrow-label" data-i18n="guide.s2.eyebrow">2 · Terminal</span>
+      <h2 data-i18n="guide.s2.title">Talk to Python directly</h2>
+      <p class="sub" data-i18n-html="guide.s2.sub">
+        The Terminal is a live Python 3.12 console (<span class="inline-code">TERMINAL CORE 1</span>, <span class="inline-code">2</span>, …).
+        Type any expression or statement and Python answers immediately.
+      </p>
+
+      <div class="media-row">
+        <div>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div>
+                <h3 data-i18n="guide.s2.st1.title">Open Terminal</h3>
+                <p data-i18n-html="guide.s2.st1.body">Tap <strong>TERMINAL</strong> on the home screen. The Python core starts and the <span class="inline-code">&gt;&gt;&gt;</span> prompt appears.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div>
+                <h3 data-i18n="guide.s2.st2.title">Type and press Enter</h3>
+                <p data-i18n-html="guide.s2.st2.body">Try <span class="inline-code">print(7*6)</span> — Python replies <span class="inline-code">42</span>. Every line runs instantly.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <div>
+                <h3 data-i18n="guide.s2.st3.title">Build bigger things</h3>
+                <p data-i18n="guide.s2.st3.body">Variables, functions, imports — the full language works exactly like on a computer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="shot">
+          <div class="phone-shot">
+            <span class="live-badge"><span class="pulse"></span> <span data-i18n="guide.live">LIVE DEMO</span></span>
+            <img src={img('terminal-demo.gif')} alt="Live animation: typing print commands in the PythonSTB terminal and getting results" data-i18n-alt="guide.s2.alt" width="360" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s2.caption"><strong>Live recording</strong> from the real app: typing <span class="inline-code">print(7*6)</span> → <span class="inline-code">42</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="code-window">
+        <div class="code-head"><span class="dots"><span></span><span></span><span></span></span> terminal</div>
+        <pre>{`>>> print(7*6)
+42
+>>> print(3.12)
+3.12
+>>> name = "PythonSTB"
+>>> print(f"Hello from {name}")
+Hello from PythonSTB`}</pre>
+      </div>
+
+      <div class="gallery-2">
+        <figure class="shot">
+          <div class="phone-shot">
+            <img src={img('terminal-sessions.jpg')} alt="Terminal sessions list showing multiple running cores" data-i18n-alt="guide.s2.alt2" width="640" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s2.caption2"><strong>Multiple cores at once:</strong> tap the title to switch open sessions, <strong>+</strong> for a new core, red <strong>■</strong> to stop, <strong>✕</strong> to close one</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone-shot">
+            <img src={img('terminal-menu.jpg')} alt="Terminal menu with Paste, Copy All, Clear Terminal, text size and SHIFT key options" data-i18n-alt="guide.s2.alt3" width="640" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s2.caption3"><strong>The ⋮ menu:</strong> Paste, Copy All, Clear Terminal, text <strong>Size − / +</strong>, and a <strong>SHIFT Key</strong> toggle for typing capitals and symbols</figcaption>
+        </figure>
+      </div>
+
+      <div class="note tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span data-i18n-html="guide.s2.tip">
+          <strong>Pro tip:</strong> keep one core running a long script and open a <strong>new core (+)</strong>
+          beside it — each core is its own live Python session, so you can keep working while something runs.
+        </span>
+      </div>
+    </section>
+
+    <!-- ============ 3. SCRIPT HUB ============ -->
+    <section class="block" id="script-hub">
+      <span class="eyebrow-label" data-i18n="guide.s3.eyebrow">3 · Script Hub & file explorer</span>
+      <h2 data-i18n="guide.s3.title">Add scripts and run them</h2>
+      <p class="sub" data-i18n-html="guide.s3.sub">
+        Script Hub is the built-in library for your <span class="inline-code">.py</span> files.
+        Copy scripts to the device however you like (USB, Download folder, messaging apps…),
+        then bring them into Script Hub with the built-in file explorer.
+      </p>
+
+      <div class="media-row flip">
+        <figure class="shot">
+          <div class="phone-shot">
+            <img src={img('script-hub.jpg')} alt="Script Hub list of Python files with dates and sizes; script names blurred for privacy" data-i18n-alt="guide.s3.alt" width="640" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s3.caption"><strong>Your script library:</strong> folders and <span class="inline-code">.py</span> files with date + size. <em>Script names blurred for privacy.</em></figcaption>
+        </figure>
+        <div>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div>
+                <h3 data-i18n="guide.s3.st1.title">Put the .py file on the device</h3>
+                <p data-i18n-html="guide.s3.st1.body">Any way you like — USB copy, browser download, chat app… the file explorer starts at <span class="inline-code">/storage/emulated/0</span>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div>
+                <h3 data-i18n="guide.s3.st2.title">Open Script Hub and tap +</h3>
+                <p data-i18n-html="guide.s3.st2.body">The blue <strong>+</strong> button opens the built-in <strong>FILE MANAGER</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <div>
+                <h3 data-i18n="guide.s3.st3.title">Browse, choose COPY or MOVE, pick the file</h3>
+                <p data-i18n-html="guide.s3.st3.body">Navigate folders ( <span class="inline-code">.. (Back)</span> goes up), leave <strong>COPY</strong> or <strong>MOVE</strong> ticked, and tap the script — it lands in your SCRIPTS list.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">4</span>
+              <div>
+                <h3 data-i18n="guide.s3.st4.title">Run it from the list</h3>
+                <p data-i18n-html="guide.s3.st4.body">Tap a script to execute it. The <strong>↻ refresh</strong> button reloads the list after you add files another way.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="shot" style="max-width:420px; margin: 26px auto 0;">
+        <div class="phone-shot">
+          <img src={img('file-manager.jpg')} alt="Built-in file manager dialog showing device storage folders with COPY and MOVE options" data-i18n-alt="guide.s3.alt2" width="640" loading="lazy" />
+        </div>
+        <figcaption data-i18n-html="guide.s3.caption2"><strong>Built-in FILE MANAGER:</strong> starts at <span class="inline-code">/storage/emulated/0</span>, with <strong>COPY / MOVE</strong> modes and <strong>CLOSE</strong></figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 4. PIPMANAGER ============ -->
+    <section class="block" id="pipmanager">
+      <span class="eyebrow-label">4 · PipManager</span>
+      <h2 data-i18n="guide.s4.title">Install modules — one, or many at once</h2>
+      <p class="sub" data-i18n-html="guide.s4.sub">
+        PipManager installs Python packages by name from the Android wheel catalog.
+        Type a name, press <strong>INSTALL</strong>, watch the live output until
+        “Pip operation finished successfully.”
+      </p>
+
+      <div class="media-row">
+        <div>
+          <h3 style="margin-top:0;" data-i18n="guide.s4.anatomy.title">The PipManager screen, explained</h3>
+          <ul style="color: var(--muted); padding-left: 20px; line-height: 1.9;">
+            <li data-i18n-html="guide.s4.anatomy.li1"><strong style="color:var(--text);">Input box</strong> — start here. The placeholder hints examples: <span class="inline-code">colorama</span>, <span class="inline-code">requests[socks]</span> …</li>
+            <li data-i18n-html="guide.s4.anatomy.li2"><strong style="color:var(--text);">INSTALL</strong> (blue) — runs pip with whatever you typed.</li>
+            <li data-i18n-html="guide.s4.anatomy.li3"><strong style="color:var(--text);">LIST PKGS</strong> (green) — lists everything already installed, with versions.</li>
+            <li data-i18n-html="guide.s4.anatomy.li4"><strong style="color:var(--text);">Toggles</strong> — Upgrade · Reinstall · Uninstall · NoDeps · NoCache (table below).</li>
+            <li data-i18n-html="guide.s4.anatomy.li5"><strong style="color:var(--text);">− 13 +</strong> top-right — output text size. The copy icon grabs the output text.</li>
+          </ul>
+          <div class="note tip" style="margin-bottom:0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span data-i18n-html="guide.s4.tip"><strong>Already installed?</strong> pip reports <span class="inline-code">already satisfied</span> and skips it. Want it fresh anyway? Turn the <strong>Reinstall</strong> toggle ON, then press INSTALL — every typed package reinstalls.</span>
+          </div>
+        </div>
+        <figure class="shot">
+          <div class="phone-shot">
+            <span class="live-badge"><span class="pulse"></span> <span data-i18n="guide.live">LIVE DEMO</span></span>
+            <img src={img('pip-manager-typing.gif')} alt="Live animation: typing rich, then rich numpy pandas in PipManager and pressing INSTALL" data-i18n-alt="guide.s4.alt" width="360" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s4.caption"><strong>Live recording:</strong> one module (<span class="inline-code">rich</span>) → many at once (<span class="inline-code">rich numpy pandas</span>) → INSTALL</figcaption>
+        </figure>
+      </div>
+
+      <h3 data-i18n="guide.s4.single.title">Install a single module</h3>
+      <div class="steps" style="margin-bottom:30px;">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3 data-i18n="guide.s4.single.s1.title">Open PipManager, tap the input box</h3>
+            <p data-i18n-html="guide.s4.single.s1.body">The keyboard opens. Type exactly one name — for example <span class="inline-code">rich</span>. Extras and versions work too: <span class="inline-code">requests[socks]</span>, <span class="inline-code">numpy==2.5.2</span>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3 data-i18n="guide.s4.single.s2.title">Press INSTALL and watch</h3>
+            <p data-i18n-html="guide.s4.single.s2.body">Live output shows the search, downloads with a progress bar, and each package ticked <span class="inline-code">✓ successfully installed</span> as it lands.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 data-i18n="guide.s4.multi.title">Install many modules at once</h3>
+      <div class="steps" style="margin-bottom:12px;">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3 data-i18n="guide.s4.multi.s1.title">Separate names with a space</h3>
+            <p data-i18n-html="guide.s4.multi.s1.body"><span class="inline-code">rich numpy pandas</span> — PipManager reads it as three packages in one run. Dependencies come along automatically.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3 data-i18n="guide.s4.multi.s2.title">Press INSTALL once</h3>
+            <p data-i18n="guide.s4.multi.s2.body">One tap installs the whole line. The output ticks each package off as it finishes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-2">
+        <figure class="shot">
+          <div class="phone-shot">
+            <img src={img('pip-ready.jpg')} alt="PipManager with rich numpy pandas typed and ready to install" data-i18n-alt="guide.s4.alt2" width="640" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s4.caption2"><strong>Ready:</strong> three names in the box, toggles above, INSTALL waiting</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone-shot">
+            <img src={img('pip-installing.jpg')} alt="PipManager live output installing rich and its dependencies with success ticks" data-i18n-alt="guide.s4.alt3" width="640" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s4.caption3"><strong>Installing:</strong> live downloads, progress bar, and ✓ per package</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="margin-top: 36px;" data-i18n="guide.s4.toggles.title">The five toggles</h3>
+      <div class="table-wrap" style="margin-bottom: 30px;">
+        <table>
+          <thead><tr><th data-i18n="guide.s4.toggles.th">Toggle</th><th data-i18n="feat.th.what">What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Upgrade</td><td data-i18n="guide.tg.upgrade">Upgrade the typed packages to their newest catalog versions</td></tr>
+            <tr><td>Reinstall</td><td data-i18n="guide.tg.reinstall">Force a fresh reinstall — even if pip says “already satisfied”</td></tr>
+            <tr><td>Uninstall</td><td data-i18n="guide.tg.uninstall">Remove the typed packages instead of installing them</td></tr>
+            <tr><td>NoDeps</td><td data-i18n="guide.tg.nodeps">Install without pulling dependencies</td></tr>
+            <tr><td>NoCache</td><td data-i18n="guide.tg.nocache">Ignore the download cache for this run</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="media-row flip">
+        <figure class="shot">
+          <div class="phone-shot">
+            <img src={img('pip-list.jpg')} alt="LIST PKGS output showing installed packages and versions, ending with Pip operation finished successfully" data-i18n-alt="guide.s4.alt4" width="640" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s4.caption4"><strong>LIST PKGS:</strong> everything installed, name + version — finished with “✨ Pip operation finished successfully.”</figcaption>
+        </figure>
+        <div>
+          <h3 style="margin-top:0;" data-i18n="guide.s4.list.title">See what's already on board</h3>
+          <p style="color: var(--muted);" data-i18n-html="guide.s4.list.p1">
+            Tap the green <strong>LIST PKGS</strong> button any time to print every installed
+            package with its version. Perfect before a big install — or to check that a
+            <span class="inline-code">Reinstall</span> really landed.
+          </p>
+          <p style="color: var(--muted);" data-i18n="guide.s4.list.p2">
+            And if PipManager ever reports that something else is missing, install it the
+            same way: type its name in the box and press Install.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. FIRST SCRIPT ============ -->
+    <section class="block" id="first-script">
+      <span class="eyebrow-label" data-i18n="guide.s5.eyebrow">5 · End to end</span>
+      <h2 data-i18n="guide.s5.title">Your first script, start to finish</h2>
+      <p class="sub" data-i18n="guide.s5.sub">The whole workflow in four moves — install once, then run code forever.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3 data-i18n="guide.s5.s1.title">Install the module</h3>
+            <p data-i18n-html="guide.s5.s1.body">In PipManager type <span class="inline-code">numpy</span> (or a whole line: <span class="inline-code">numpy pandas</span>) and press INSTALL.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3 data-i18n="guide.s5.s2.title">Try it in Terminal</h3>
+            <p data-i18n-html="guide.s5.s2.body">Open TERMINAL and test the import right away — <span class="inline-code">import numpy</span>, then <span class="inline-code">numpy.array([1,2,3])</span>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <h3 data-i18n="guide.s5.s3.title">Save it as a script</h3>
+            <p data-i18n-html="guide.s5.s3.body">Put your <span class="inline-code">.py</span> file on the device and add it via Script Hub's <strong>+</strong> file explorer.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <div>
+            <h3 data-i18n="guide.s5.s4.title">Run it any time</h3>
+            <p data-i18n="guide.s5.s4.body">Tap the script in Script Hub whenever you need it — no reinstalling, no setup.</p>
+          </div>
+        </div>
+      </div>
+      <div class="code-window" style="margin-top:26px;">
+        <div class="code-head"><span class="dots"><span></span><span></span><span></span></span> first_script.py</div>
+        <pre>{`import numpy
+
+data = numpy.array([1, 2, 3, 4, 5])
+print(data * 2)             # [ 2  4  6  8 10]
+print("sum:", data.sum())`}</pre>
+      </div>
+    </section>
+
+    <!-- ============ 6. FROM CODE ============ -->
+    <section class="block" id="from-code">
+      <span class="eyebrow-label" data-i18n="guide.s6.eyebrow">6 · For script authors</span>
+      <h2 data-i18n="guide.s6.title">Installing from code (extra-index-url)</h2>
+      <p class="sub" data-i18n="guide.s6.sub">Point pip at the PythonSTB catalog directly — from a shell or from Python itself:</p>
+      <div class="code-window">
+        <div class="code-head"><span class="dots"><span></span><span></span><span></span></span> shell</div>
+        <pre>pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy</pre>
+      </div>
+      <div class="code-window">
+        <div class="code-head"><span class="dots"><span></span><span></span><span></span></span> python</div>
+        <pre>{`import subprocess
+import sys
+
+GITLAB_INDEX = "https://pythonstb.gitlab.io/pypi312/wheels/"
+
+subprocess.check_call([
+    sys.executable, "-m", "pip", "install",
+    "--extra-index-url", GITLAB_INDEX,
+    "numpy", "pandas", "duckdb",
+])`}</pre>
+      </div>
+      <p class="muted" style="max-width:760px;" data-i18n-html="guide.s6.pep">
+        Package names follow PEP 503: lowercase, with <span class="inline-code">_</span>, <span class="inline-code">.</span> and
+        <span class="inline-code">-</span> treated as the same separator — so
+        <span class="inline-code">PyNaCl</span> and <span class="inline-code">pynacl</span> find the same wheel.
+      </p>
+    </section>
+
+    <!-- ============ 7. SETTINGS & TIPS ============ -->
+    <section class="block" id="settings">
+      <span class="eyebrow-label" data-i18n="guide.s7.eyebrow">7 · Settings & tips</span>
+      <h2 data-i18n="guide.s7.title">The gear menu and handy tricks</h2>
+      <p class="sub" data-i18n="guide.s7.sub">The gear button under Pip Manager opens Settings.</p>
+
+      <div class="media-row flip">
+        <figure class="shot">
+          <div class="phone-shot">
+            <img src={img('settings.jpg')} alt="PythonSTB Settings screen with Donate, User IDs, Device Info, About App, App Sound, Beta Update and Check for Update" data-i18n-alt="guide.s7.alt" width="640" loading="lazy" />
+          </div>
+          <figcaption data-i18n-html="guide.s7.caption"><strong>Settings:</strong> Donate, User IDs, Device Info, About App, sound & beta toggles, Check for Update</figcaption>
+        </figure>
+        <div class="grid" style="gap:14px;">
+          <div class="card">
+            <h3 data-i18n="guide.set.c1.title">App Sound</h3>
+            <p data-i18n="guide.set.c1.body">Toggle the app's UI sounds on or off.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="guide.set.c2.title">Beta Update</h3>
+            <p data-i18n-html="guide.set.c2.body">Opt in or out of beta builds, then use <strong>Check for Update</strong> to fetch the newest version of the app.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="guide.set.c3.title">Device Info & About</h3>
+            <p data-i18n="guide.set.c3.body">Your device and architecture details, plus app information — handy when reporting a problem.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <h3 data-i18n="guide.faq1.title">Output too small?</h3>
+          <p data-i18n-html="guide.faq1.body">Use the <strong>− / +</strong> size control (13 by default) in the PipManager and Terminal headers.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="guide.faq2.title">“Already satisfied”</h3>
+          <p data-i18n-html="guide.faq2.body">Means it's installed — pip skipping it is normal. Enable <strong>Reinstall</strong> only when you truly want it downloaded again.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="guide.faq3.title">Something missing?</h3>
+          <p data-i18n="guide.faq3.body">Whatever PipManager names, type that name in the box and press Install — done, no hunting.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

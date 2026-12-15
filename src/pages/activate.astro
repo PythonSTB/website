@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+
+// Payment methods (checked Dec 2026): Paybis + Ramp Network card-to-crypto
+// (customer pays by card, BTC is sent to the support wallet copied from the
+// app), or direct BTC from the customer's own wallet. After paying, the
+// customer emails Transaction ID + ID1 + ID2 to pythonstb@proton.me.
+---
+
+<BaseLayout
+  title="Activate — PythonSTB"
+  description="Activate PythonSTB: the $17 / 15€ support payment explained, and the step-by-step activation guide. The payment keeps the PythonSTB servers and prebuilt wheel catalog alive."
+>
+  <div class="container">
+    <div class="page-head">
+      <span class="eyebrow-label" data-i18n="nav.activate">Activate</span>
+      <h1 data-i18n="act.title">Activate PythonSTB</h1>
+      <p data-i18n="act.lead">
+        One support payment activates PythonSTB — and keeps the servers and the
+        prebuilt wheel catalog alive for everyone. This page is the complete
+        activation guide.
+      </p>
+    </div>
+
+    <section class="block" id="price">
+      <span class="eyebrow-label" data-i18n="act.price.eyebrow">The support payment</span>
+      <h2 data-i18n="act.price.title">Keeping the servers — and the wheels — alive</h2>
+      <p class="sub" data-i18n-html="act.price.sub">
+        Using PythonSTB requires a license payment of <strong style="color:var(--text);">$17 or 15€</strong>. Think of it
+        less as a purchase price and more as a <strong style="color:var(--yellow);">donation that supports PythonSTB</strong>:
+        it exists so the project can stay alive for everyone.
+      </p>
+      <div class="cta-band" style="text-align:left; padding:40px 36px;">
+        <div style="display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;">
+          <span style="font-size:44px; font-weight:800; letter-spacing:-0.03em; color:var(--yellow); line-height:1;">$17 / 15€</span>
+          <span style="color:var(--muted); font-size:17px;" data-i18n="act.price.side">one support payment — keeps the PythonSTB servers online</span>
+        </div>
+        <p style="margin:18px 0 0; max-width:720px;" data-i18n="act.price.body">
+          Every month, hundreds of custom Python wheels must be built, tested, stored, and served
+          from PythonSTB's own PyPI servers so that PipManager can install them on your device.
+          Servers, storage, bandwidth, and build time all cost money. The $17 or 15€ support payment pays
+          for exactly that — keeping the servers alive and the full prebuilt catalog available —
+          rather than existing as profit.
+        </p>
+        <p class="pay-note" style="margin:20px 0 0; max-width:760px;" data-i18n="act.pay.fees">
+          Card services charge their own fee, shown before you pay. Make sure the BTC you receive
+          still covers the full 15€ / $17 — enter a little more if fees reduce the amount.
+        </p>
+        <p class="pay-note" style="margin:12px 0 0; max-width:760px; color:var(--text);" data-i18n-html="act.pay.contact">
+          <strong>Questions or a payment problem?</strong><br />
+          Contact us directly: <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a><br />
+          — especially if a BTC payment does not work for any reason.<br />
+          Or contact us even on Telegram at our official channel <span style="color:var(--yellow);">@PythonSTB</span> by pressing direct chat
+          support or click here: <a href="https://t.me/PythonSTB?direct" target="_blank" rel="noopener">SUPPORT</a>
+        </p>
+      </div>
+
+      <h2 style="margin-top:44px;" data-i18n="act.pay.title">Three ways to pay</h2>
+      <p class="sub" data-i18n="act.pay.sub">
+        Choose the way that fits you. Every method ends the same way: you email us the payment
+        Transaction ID with ID1 + ID2 from the app, and your app activates after we confirm.
+      </p>
+
+      <div style="margin:4px 0 26px;">
+        <a class="btn btn-primary btn-flash" href={withBase('/blog/activating-pythonstb/')}>
+          <span data-i18n="act.pay.details_btn">More details of Payment — how to do the payment, click here</span> <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="pay-methods">
+        <div class="pay-method featured">
+          <span class="pay-badge" data-i18n="act.m1.badge">Method 1 · Recommended</span>
+          <h3 data-i18n="act.m1.title">Pay by card with Paybis</h3>
+          <p data-i18n="act.m1.body">
+            Paybis (since 2014) lets you pay with Visa, Mastercard, Apple Pay, Google Pay or PayPal,
+            and sends the Bitcoin directly to the PythonSTB support wallet you copy from the app.
+          </p>
+          <a class="btn btn-primary" href="https://paybis.com/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="act.m1.btn">Buy BTC with Paybis</span> <span aria-hidden="true">→</span>
+          </a>
+
+        </div>
+
+        <div class="pay-method">
+          <span class="pay-badge" data-i18n="act.m2.badge">Method 2 · Alternative</span>
+          <h3 data-i18n="act.m2.title">Pay by card with Ramp Network</h3>
+          <p data-i18n="act.m2.body">
+            Ramp works the same way: pay by card, Apple Pay or Google Pay and the Bitcoin is delivered
+            straight to the wallet address you enter. Use Ramp if Paybis is unavailable in your country.
+          </p>
+          <a class="btn btn-primary" href="https://rampnetwork.com/buy-crypto" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="act.m2.btn">Buy BTC with Ramp Network</span> <span aria-hidden="true">→</span>
+          </a>
+          <p class="pay-note" data-i18n="act.m2.note">
+            Ramp may ask buyers for identity verification, and small orders can carry a minimum fee —
+            the exact price is always shown before you pay.
+          </p>
+          
+        </div>
+
+        <div class="pay-method">
+          <span class="pay-badge" data-i18n="act.m3.badge">Method 3</span>
+          <h3 data-i18n="act.m3.title">Pay BTC from your own wallet</h3>
+          <p data-i18n="act.m3.body">
+            Already own Bitcoin? Copy the BTC address in the app (ACTIVATE APP screen), send BTC worth
+            15€ / $17 to it, then email the Transaction ID + ID1 + ID2 to pythonstb@proton.me.
+          </p>
+          <a class="btn btn-ghost" href="#how-to-activate">
+            <span data-i18n="act.m3.btn">Already have BTC? Follow the guide below</span>
+          </a>
+        </div>
+      </div>
+      <div class="grid cols-3" style="margin-top:22px;">
+        <div class="card">
+          <h3 data-i18n="act.c1.title">Servers stay online</h3>
+          <p data-i18n="act.c1.body">The PythonSTB PyPI servers that deliver every wheel to PipManager are paid for by these support payments.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="act.c2.title">Wheels keep being built</h3>
+          <p data-i18n="act.c2.body">Hundreds of packages are prebuilt and tested specifically for PythonSTB — arm64_v8a for real devices, x86_64 for emulators.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="act.c3.title">Support, not profit</h3>
+          <p data-i18n="act.c3.body">The payment's purpose is sustainability: keeping the catalog available and growing for the whole community.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how-to-activate">
+      <span class="eyebrow-label" data-i18n="act.guide.eyebrow">Activation guide</span>
+      <h2 data-i18n="act.guide.title">How to activate, step by step</h2>
+      <p class="sub" data-i18n="act.guide.sub">From copying your App IDs to a lifetime license — four steps.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3 data-i18n="act.s1.title">First: copy your two App IDs</h3>
+            <p data-i18n="act.s1.body">Open PythonSTB and tap ACTIVATE APP. Copy ID1 and ID2 from the box shown there — you need them for the email after payment.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3 data-i18n="act.s2.title">Pay $17 / 15€ — choose one of three methods</h3>
+            <p data-i18n="act.s2.body">Pay by card with Paybis or Ramp (the BTC is sent to the PythonSTB wallet), or send BTC directly from your own wallet using the address copied from the app.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <h3 data-i18n="act.s3.title">Email your payment details</h3>
+            <p data-i18n="act.s3.body">Send an email to pythonstb@proton.me with your payment Transaction ID and ID1 + ID2. Keep the service receipt too.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <div>
+            <h3 data-i18n="act.s4.title">Press RETRY VERIFYING in the app</h3>
+            <p data-i18n="act.s4.body">After we confirm your payment, your IDs are added on our side. Open PythonSTB and press RETRY VERIFYING — your lifetime license is then active.</p>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="note tip" style="margin-top:26px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span data-i18n-html="act.tip">
+          <strong>Why activate at all?</strong> Activation is what keeps the project honest and alive:
+          it funds the servers behind PipManager's catalog, and it protects PythonSTB under its
+          <a href={withBase('/license/')}>copyright license</a>. Your own scripts always belong to you.
+        </span>
+      </div>
+
+      <div class="btn-row text-left-row mt-lg">
+        <a class="btn btn-ghost" href={withBase('/download/')} data-i18n="act.btn.download">Download the app first</a>
+        <a class="btn btn-ghost" href={withBase('/guides/')} data-i18n="act.btn.guides">Read the guides</a>
+        <a class="btn btn-ghost" href={withBase('/blog/activating-pythonstb/')} data-i18n="act.btn.tutorial">Activation tutorial</a>
+        <a class="btn btn-ghost" href={withBase('/license/')} data-i18n="act.btn.license">License terms</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

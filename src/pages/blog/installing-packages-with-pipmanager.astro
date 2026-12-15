@@ -1,0 +1,59 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+const frontmatter = {
+  title: 'Installing packages with PipManager',
+  description: 'Type a name, press Install. A short tour of the PipManager options every PythonSTB user should know.',
+  date: '2026-12-12',
+};
+---
+
+<BlogPostLayout frontmatter={frontmatter}>
+  <h1 data-i18n="post2.h1">Installing packages with PipManager</h1>
+
+  <p data-i18n="post2.intro">
+    PipManager is the built-in package manager inside PythonSTB. It is the normal
+    way to add Python packages on Android — no command line required.
+  </p>
+
+  <h2 data-i18n="post2.basics.t">The basics</h2>
+
+  <ol>
+    <li data-i18n-html="post2.basics.li1">Open PythonSTB and go to <strong>PipManager</strong>.</li>
+    <li data-i18n-html="post2.basics.li2">Type the package name in the box — for example <code>requests</code>.</li>
+    <li data-i18n-html="post2.basics.li3">Press <strong>Install</strong> and wait for the success message.</li>
+  </ol>
+
+  <p data-i18n="post2.more">Need more than one package? Separate them with a space:</p>
+
+  <pre><code>numpy pandas duckdb</code></pre>
+
+  <h2 data-i18n="post2.options.t">Options worth knowing</h2>
+
+  <ul>
+    <li data-i18n-html="post2.options.li1"><strong>Extras:</strong> <code>requests[socks]</code> installs a package with its optional extras.</li>
+    <li data-i18n-html="post2.options.li2"><strong>Exact version:</strong> <code>numpy==2.5.2</code> pins a version.</li>
+    <li data-i18n-html="post2.options.li3"><strong>Minimum version:</strong> <code>pandas&gt;=2.0</code> asks for a recent release.</li>
+    <li data-i18n-html="post2.options.li4"><strong>Upgrade, Reinstall, Uninstall:</strong> manage what is already installed.</li>
+    <li data-i18n-html="post2.options.li5"><strong>NoDeps / NoCache:</strong> for special situations where you want full control.</li>
+  </ul>
+
+  <h2 data-i18n="post2.reading.t">Reading the output</h2>
+
+  <p data-i18n="post2.reading.intro">
+    PipManager shows the live pip output and adds its own plain-language logging:
+  </p>
+
+  <ul>
+    <li data-i18n-html="post2.reading.li1"><code>✅</code> success lines when an install finishes cleanly</li>
+    <li data-i18n-html="post2.reading.li2"><code>❌</code> failure lines when something goes wrong</li>
+    <li data-i18n-html="post2.reading.li3"><code>💡</code> hints when PipManager detects a fixable problem</li>
+  </ul>
+
+  <p data-i18n="post2.more2">
+    If PipManager ever reports that something else is missing, install that name
+    the same way: type it in the box and press Install.
+  </p>
+
+  <p data-i18n="post2.closing">That's it — happy installing.</p>
+</BlogPostLayout>

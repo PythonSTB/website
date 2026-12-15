@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+const year = new Date().getFullYear();
+
+const notAllowed = [
+  { key: 'lic.no1', text: 'Copying, redistributing, reselling, or sublicensing the app or any part of it' },
+  { key: 'lic.no2', text: 'Modifying, changing, patching, or creating derivative works from the app' },
+  { key: 'lic.no3', text: 'Reverse-engineering, decompiling, or disassembling the app or its native components' },
+  { key: 'lic.no4', text: 'Circumventing, removing, or defeating any technological protection measures (TPMs) in the app' },
+  { key: 'lic.no5', text: 'Making, distributing, or assisting with cracked, pirated, or unauthorized versions' },
+  { key: 'lic.no6', text: 'Using PythonSTB branding, name, or logo in a way that suggests official endorsement' },
+];
+---
+
+<BaseLayout
+  title="License — PythonSTB"
+  description="PythonSTB license: proprietary software protected by copyright, all rights reserved by Rimi. Activation via the support payment keeps the PythonSTB servers and prebuilt wheel catalog alive."
+>
+  <div class="container">
+    <div class="page-head">
+      <span class="eyebrow-label" data-i18n="nav.license">License</span>
+      <h1 data-i18n="lic.title">License &amp; copyright notice</h1>
+      <p data-i18n="lic.lead">
+        PythonSTB is proprietary software. This page explains, in plain language, what the
+        license covers, what is protected, what you may and may not do — and how the modest
+        support payment keeps the project alive.
+      </p>
+    </div>
+
+    <div class="note" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span data-i18n-html="lic.note">
+        <strong>Strict legal notice:</strong> PythonSTB is protected by international copyright law
+        and the Digital Millennium Copyright Act (DMCA, 17 U.S.C. § 1201 — Circumvention of
+        Technological Measures). <strong>All rights reserved by RIMI.</strong> No part of the app may
+        be changed, cracked, bypassed, or redistributed.
+      </span>
+    </div>
+
+    <section class="block" id="proprietary">
+      <span class="eyebrow-label" data-i18n="lic.s1.eyebrow">1 · Proprietary software</span>
+      <h2 data-i18n="lic.s1.title">Copyright — all rights reserved</h2>
+      <p class="sub" data-i18n-html="lic.s1.body1">
+        PythonSTB (<span class="inline-code">com.pythonstb.rimi</span>) — including its application code,
+        source code, native C/C++ components, Cython extensions, and app logic — is the exclusive
+        copyrighted work of <strong style="color:var(--text);">RIMI</strong>, protected under international
+        copyright law, the DMCA (17 U.S.C. § 1201), and international intellectual-property treaties.
+        All rights are reserved. No rights are transferred to you beyond the limited right to use
+        the app as described below.
+      </p>
+      <p class="sub" data-i18n-html="lic.s1.body2">
+        PythonSTB is a fully custom Python <strong style="color:var(--text);">3.12.14</strong> runtime prepared
+        specifically for this Android application. It is not an unmodified upstream CPython
+        distribution: it is a tailored, statically-linked, Android-ready build produced by RIMI
+        with the PythonSTB custom toolchain.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="feat.th.item">Item</th><th data-i18n="feat.th.detail">Detail</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="lic.th.software">Software</td><td>PythonSTB — <span class="inline-code">com.pythonstb.rimi</span></td></tr>
+            <tr><td data-i18n="lic.th.runtime">Runtime</td><td data-i18n="lic.th.runtime.d">CPython 3.12.14 (custom Android build by RIMI)</td></tr>
+            <tr><td data-i18n="lic.th.target">Target</td><td data-i18n="lic.th.target.d">Android API 24+ · arm64_v8a and x86_64</td></tr>
+            <tr><td data-i18n="lic.th.builder">Builder</td><td data-i18n="lic.th.builder.d">RIMI / PythonSTB custom toolchain</td></tr>
+            <tr><td data-i18n="lic.th.holder">Copyright holder</td><td data-i18n="lic.th.holder.d">RIMI — all rights reserved</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="allowed">
+      <span class="eyebrow-label" data-i18n="lic.s2.eyebrow">2 · Your license</span>
+      <h2 data-i18n="lic.s2.title">What you may do</h2>
+      <p class="sub" data-i18n-html="lic.s2.body">
+        Subject to activation via the support payment (see the <a href={withBase('/activate/')}>Activate page</a>), you are licensed to install and use PythonSTB
+        on your own devices, exactly as provided — run the Terminal, manage scripts in Script Hub,
+        and install packages through PipManager for your own work and projects.
+      </p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3 data-i18n="lic.c1.title">Use the app as provided</h3>
+          <p data-i18n="lic.c1.body">Install PythonSTB and use its Terminal, Script Hub, File Explorer, and PipManager on your phone, tablet, or emulator.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="lic.c2.title">Write &amp; run your own code</h3>
+          <p data-i18n="lic.c2.body">Your own scripts and programs that you create and run inside PythonSTB belong to you. The license restricts the app itself — never your work.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="lic.c3.title">Install catalog packages</h3>
+          <p data-i18n="lic.c3.body">Use PipManager to install the prebuilt PythonSTB wheels for your projects, like any normal pip install.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="not-allowed">
+      <span class="eyebrow-label" data-i18n="lic.s3.eyebrow">3 · Restrictions</span>
+      <h2 data-i18n="lic.s3.title">What is not allowed</h2>
+      <p class="sub" data-i18n="lic.s3.body">
+        To be completely clear: the PythonSTB app itself must not be changed or touched in any of
+        the following ways. This protects the author's work and keeps every user's copy safe,
+        working, and up to date.
+      </p>
+      <div class="grid cols-2">
+        {notAllowed.map((item) => (
+          <div class="card" style="display:flex; gap:14px; align-items:flex-start; padding:20px 22px;">
+            <span style="flex:none; width:26px; height:26px; border-radius:50%; background:rgba(220,38,38,.15); border:1px solid rgba(220,38,38,.5); display:inline-flex; align-items:center; justify-content:center; margin-top:1px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </span>
+            <p style="margin:0;" data-i18n={item.key}>{item.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="note" style="margin-top:26px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span data-i18n-html="lic.s3.note">
+          <strong>Legal liability:</strong> any person, robot, company, or service that helps bypass the
+          app's technological protection measures or produces cracked versions is aiding willful
+          copyright infringement and DMCA anti-circumvention violations, and may be subject to
+          statutory damages and legal remedies under applicable law.
+        </span>
+      </div>
+    </section>
+
+    <section class="block" id="third-party">
+      <span class="eyebrow-label" data-i18n="lic.s4.eyebrow">4 · Fair notes</span>
+      <h2 data-i18n="lic.s4.title">Third-party components &amp; trademarks</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 data-i18n="lic.f1.title">Open components keep their licenses</h3>
+          <p data-i18n="lic.f1.body">
+            PythonSTB's own code is proprietary (above). The underlying CPython runtime and the
+            third-party Python packages available through the catalog remain under their own
+            respective licenses — Python is distributed under the PSF License Agreement, and each
+            package keeps the license of its upstream authors. This page does not change those
+            licenses; it governs the PythonSTB application itself.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="lic.f2.title">Trademarks</h3>
+          <p data-i18n="lic.f2.body">
+            “PythonSTB” and the PythonSTB name and logo are the property of RIMI. “Python” is a
+            trademark of the Python Software Foundation. Third-party package names belong to
+            their respective owners. No trademark rights are granted by using this app.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="lic.f3.title">No warranty</h3>
+          <p data-i18n="lic.f3.body">
+            PythonSTB is provided “as is”, without warranty of any kind, express or implied.
+            The author is not liable for data loss, device issues, or damages arising from use
+            of the app or of packages installed through it. Always keep backups of your scripts.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="lic.f4.title">Updates &amp; changes</h3>
+          <p data-i18n="lic.f4.body">
+            RIMI may update the app, the wheel catalog, and this license page from time to time.
+            Continued use after an update means you accept the current terms shown here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="cta-band">
+        <h2 data-i18n="lic.cta.title">One app. One author. Hundreds of wheels.</h2>
+        <p data-i18n="lic.cta.body">
+          Activating PythonSTB with your support payment keeps the servers running and the whole prebuilt catalog available in PipManager.
+          Thank you for supporting PythonSTB — and for respecting the work behind it.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={withBase('/download/')} data-i18n="home.cta.get">Download PythonSTB</a>
+          <a class="btn btn-ghost" href={withBase('/guides/')} data-i18n="lic.cta.how">How it works</a>
+        </div>
+        <p style="margin:26px auto 0; font-size:13.5px; color:var(--muted-2);">
+          © {year} PythonSTB (com.pythonstb.rimi) · Copyright RIMI · All rights reserved
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

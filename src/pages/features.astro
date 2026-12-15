@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Features — PythonSTB" description="PythonSTB features: full Python 3.12 on Android, PipManager, and a large catalog of Android wheels.">
+  <div class="container">
+    <div class="page-head">
+      <span class="eyebrow-label" data-i18n="nav.features">Features</span>
+      <h1 data-i18n-html="feat.title">A full Python environment,<br />in your pocket</h1>
+      <p data-i18n="feat.lead">A complete CPython 3.12 interpreter on Android, a package manager made for phones and emulators, and wheels built specifically for the platform.</p>
+    </div>
+
+    <section class="block" id="about">
+      <div class="grid cols-2">
+        <div class="card">
+          <span class="icon-tile blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </span>
+          <h3 data-i18n="feat.c1.title">Complete interpreter</h3>
+          <p data-i18n-html="feat.c1.body">
+            PythonSTB embeds a complete CPython 3.12 interpreter in the app
+            (<span class="inline-code">com.pythonstb.rimi</span>) — standard library included,
+            interactive console, and scripts run from the app itself.
+          </p>
+          <p style="margin-top:10px;" data-i18n="feat.c1.body2">
+            The interpreter lives inside the app by design, which is why it starts fast
+            and reliably on every launch.
+          </p>
+        </div>
+        <div class="card">
+          <span class="icon-tile yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </span>
+          <h3>PipManager</h3>
+          <p data-i18n="feat.c2.body">
+            Install packages by typing their names — no command line needed.
+            PipManager shows live pip output, skips anything already installed,
+            and logs success, failures and hints in plain language.
+          </p>
+          <ul>
+            <li data-i18n="feat.c2.li1">Multiple packages in one go</li>
+            <li data-i18n="feat.c2.li2">Extras and version specifiers</li>
+            <li data-i18n="feat.c2.li3">Upgrade, reinstall, uninstall</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="icon-tile green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          </span>
+          <h3 data-i18n="feat.c3.title">Android wheels catalog</h3>
+          <p data-i18n-html="feat.c3.body">
+            Native packages (numpy, scipy, opencv, cryptography…) are built specifically
+            for Android — correct architecture tags, Android API 24+, both
+            <span class="inline-code">arm64_v8a</span> for real devices and
+            <span class="inline-code">x86_64</span> for emulators.
+          </p>
+        </div>
+        <div class="card">
+          <span class="icon-tile violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </span>
+          <h3 data-i18n="feat.c4.title">Phones & emulators</h3>
+          <p data-i18n="feat.c4.body">
+            Test on a real ARM64 phone, or develop comfortably in an x86_64 emulator.
+            Same app, same PipManager flow, same catalog.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow-label">PipManager</span>
+      <h2 data-i18n="feat.tbl.title">Everything in one place</h2>
+      <p class="sub" data-i18n="feat.tbl.sub">All available right in the app — no pip command line needed.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th data-i18n="feat.th.action">Action</th><th data-i18n="feat.th.what">What it does</th><th data-i18n="feat.th.example">Example input</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="feat.r1.a">Install</td><td data-i18n="feat.r1.d">Install one or more packages at once (space separated)</td><td><span class="inline-code">requests</span> · <span class="inline-code">numpy pandas duckdb</span></td></tr>
+            <tr><td data-i18n="feat.r2.a">With extras</td><td data-i18n="feat.r2.d">Install a package with its optional extras</td><td><span class="inline-code">requests[socks]</span></td></tr>
+            <tr><td data-i18n="feat.r3.a">Version specifier</td><td data-i18n="feat.r3.d">Pin exact versions, or use ranges</td><td><span class="inline-code">numpy==2.5.2</span> · <span class="inline-code">pandas&gt;=2.0</span></td></tr>
+            <tr><td>Upgrade</td><td data-i18n="feat.r4.d">Move installed packages to their newest catalog version</td><td>—</td></tr>
+            <tr><td>Reinstall / Uninstall</td><td data-i18n="feat.r5.d">Clean reinstall or full removal</td><td>—</td></tr>
+            <tr><td>NoDeps</td><td data-i18n="feat.r6.d">Install without pulling dependencies</td><td>—</td></tr>
+            <tr><td>NoCache</td><td data-i18n="feat.r7.d">Install ignoring the download cache</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow-label" data-i18n="feat.plat.eyebrow">Platform</span>
+      <h2 data-i18n="feat.plat.title">Platform support</h2>
+      <p class="sub" data-i18n="feat.plat.sub">Built for the devices people actually have.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th data-i18n="feat.th.item">Item</th><th data-i18n="feat.th.detail">Detail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Python</td><td>3.12 (CPython)</td></tr>
+            <tr><td data-i18n="stats.android">Minimum Android</td><td>API 24 (Android 7.0)</td></tr>
+            <tr><td data-i18n="feat.plat.real">Real devices</td><td data-i18n-html="feat.plat.real.d">ARM64 — <span class="inline-code">android_24_arm64_v8a</span> wheels</td></tr>
+            <tr><td data-i18n="feat.plat.emu">Emulators</td><td data-i18n-html="feat.plat.emu.d">x86_64 — <span class="inline-code">android_24_x86_64</span> wheels</td></tr>
+            <tr><td data-i18n="feat.plat.index">Package index</td><td data-i18n="feat.plat.index.d">PEP 503 simple repository</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
