@@ -1,0 +1,203 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+const frontmatter = {
+  title: 'cfstbsolver module package',
+  description: 'What the built-in cfstbsolver module provides, how to import it in any PythonSTB script, and how to make advanced requests — sessions, cookies, proxies, retries and parsed results.',
+  date: '2026-12-15',
+};
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+const img = (name: string) => withBase(`/img/guide/${name}`);
+---
+
+<BlogPostLayout frontmatter={frontmatter}>
+  <h1 data-i18n="post6.h1">cfstbsolver module package</h1>
+
+  <p data-i18n-html="post6.intro">
+    <code>cfstbsolver</code> is PythonSTB's built-in <strong>advanced requests module</strong>, created by Rimi from scratch.
+    It is part of the app itself — there is nothing to download and nothing to install with PipManager.
+    From any script running inside PythonSTB, <code>import cfstbsolver</code> gives you a ready-made HTTP client
+    for making advanced requests: sessions that keep cookies, retries with backoff, proxy support, timeouts,
+    and a <code>scrape()</code> call that hands you back the page with its title and table rows already parsed.
+    This guide explains what it is, how to import it, and how to call it.
+  </p>
+
+  <h2 data-i18n="post6.what.t">First: what is cfstbsolver?</h2>
+
+  <p data-i18n="post6.what.body1">
+    A plain one-off fetch is fine for a single page, but real scripts need more: a session that remembers cookies
+    between requests, sensible retries when a server is slow, an optional proxy, and the page data in a form you
+    can use immediately. cfstbsolver packs all of that into one module — create a scraper once, make as many
+    requests as your script needs, and read the results from one uniform result object.
+  </p>
+
+  <p data-i18n-html="post6.what.body2">
+    Because the module lives <strong>inside the PythonSTB app</strong>, cfstbsolver only works in scripts executed by
+    PythonSTB — in the <strong>Terminal</strong> and through <strong>Script Hub</strong>. That is also why there is no separate
+    download: the module is already there the moment you import it, together with everything it needs.
+  </p>
+
+  <figure class="shot" style="max-width:340px; margin:26px auto;">
+    <div class="phone-shot">
+      <span class="live-badge"><span class="pulse"></span> <span data-i18n="guide.live">LIVE DEMO</span></span>
+      <img src={img('cfstb-demo.gif')} alt="Live animation: importing cfstbsolver in the terminal, reading version 3.0 and checking proxy handling" width="480" loading="lazy" data-i18n-alt="post6.alt1" />
+    </div>
+    <figcaption data-i18n-html="post6.caption1"><strong>Live recording</strong> from the real app: importing cfstbsolver, reading its version, and checking the proxy handling</figcaption>
+  </figure>
+
+  <h2 data-i18n="post6.start.t">Getting started in three steps</h2>
+
+  <ol>
+    <li data-i18n-html="post6.start.li1">Open the <strong>Terminal</strong> in PythonSTB — or put the lines below into any script and run it from Script Hub.</li>
+    <li data-i18n-html="post6.start.li2">Import the module: <code>import cfstbsolver</code> — no PipManager install is needed.</li>
+    <li data-i18n-html="post6.start.li3">Create a scraper: <code>cfstbsolver.create_scraper()</code> returns a ready-to-use session for your requests.</li>
+  </ol>
+
+  <pre><code>import cfstbsolver
+
+print(cfstbsolver.__version__)                              # 3.0
+print(cfstbsolver.normalize_proxy_url('1.2.3.4:8080'))      # http://1.2.3.4:8080
+
+s = cfstbsolver.create_scraper()</code></pre>
+
+  <h2 data-i18n="post6.everyday.t">Everyday requests, like requests</h2>
+
+  <p data-i18n-html="post6.everyday.body1">
+    A scraper from <code>create_scraper()</code> behaves like a familiar <code>requests.Session</code>:
+    <code>get</code>, <code>post</code> and <code>request</code> all work, cookies are kept between requests,
+    and the call styles below are all accepted:
+  </p>
+
+  <pre><code>s.get(url)                  # the usual style
+s.get("GET", url)         # "GET" as first argument is accepted too
+s.request("GET", url, headers=&#123;&#125;, data=&#123;&#125;)
+s.get(url=url)</code></pre>
+
+  <p data-i18n-html="post6.everyday.body2">
+    After a request, the response carries the familiar fields — <code>status_code</code>, <code>text</code>,
+    <code>url</code> and <code>headers</code> — and the session keeps its cookies, so follow-up requests to the
+    same service start from the same state, exactly as in <code>requests</code>.
+  </p>
+
+  <h2 data-i18n-html="post6.response.t">The response: status, text, headers and more</h2>
+
+  <p data-i18n-html="post6.response.body1">
+    Everything you know from <code>requests</code> works the same here — <code>get</code>, <code>post</code> and
+    <code>request</code> return a response object, and you read it exactly as you would there. Store the response
+    and check its fields before you use the body:
+  </p>
+
+  <pre><code>res = s.get(url)                       # a requests-style response
+
+print(res.status_code)                 # HTTP status code, e.g. 200
+print(res.ok)                          # True when status_code is below 400
+print(res.url)                         # the final URL after redirects
+print(res.text)                        # the body as text
+print(res.content)                     # the body as bytes
+print(res.headers.get('Content-Type')) # a response header, as in requests
+print(res.json())                      # parsed JSON, when the body is JSON</code></pre>
+
+  <p data-i18n-html="post6.response.body2">
+    Status codes follow the usual HTTP meaning: <code>2xx</code> is success, <code>3xx</code> is a redirect the
+    session follows for you, <code>4xx</code> means the request or address was rejected, and <code>5xx</code>
+    means the server itself failed. <code>res.ok</code> is the quick check (<code>True</code> below 400);
+    compare <code>res.status_code</code> directly when your script treats specific codes differently.
+  </p>
+
+  <h2 data-i18n="post6.result.t">One call, one result: scrape()</h2>
+
+  <p data-i18n-html="post6.result.body">
+    When you want the fetch and the reading of the page together, use <code>scrape()</code> on the scraper.
+    It returns a single <code>ScrapeResult</code> object:
+  </p>
+
+  <pre><code>result = s.scrape(url)
+
+print(result.status)        # HTTP status
+print(result.title)         # the page title, when parsed
+print(result.rows)          # the parsed table rows
+print(result.text)          # the page text, extracted from the page
+print(result.elapsed_ms)    # how long it took
+print(bool(result))         # True for a good page</code></pre>
+
+  <p data-i18n-html="post6.response.difference">
+    One name to remember: a normal response uses <code>status_code</code>, while a <code>ScrapeResult</code> uses
+    the shorter <code>status</code> — both hold the same HTTP status number.
+  </p>
+
+  <h2 data-i18n="post6.kinds.t">Knowing what came back</h2>
+
+  <p data-i18n-html="post6.kinds.body">
+    Good scripts check what actually arrived before they use it. The result object makes that easy:
+    <code>status</code> tells you how the server answered, <code>bool(result)</code> is <code>True</code> for a
+    good page, and <code>text</code> / <code>content</code> carry the body in the form your next step needs —
+    so you can log, retry with backoff, or stop cleanly instead of parsing an error page by mistake:
+  </p>
+
+  <pre><code>result = s.scrape(url)
+if not result:
+    print("no good page:", result.status)</code></pre>
+
+  <h2 data-i18n="post6.honest.t">Good to know</h2>
+
+  <p data-i18n="post6.honest.body">
+    Some pages only show their content after JavaScript runs, and some servers are slow, rate-limited, or simply
+    refuse programmatic visits. cfstbsolver reports the status and the result exactly as they are, with retries
+    and timeouts under your control — what it never does is invent a page that was not served. If a page needs a
+    real browser or a human decision, your script finds that out from the result and can stop, wait, or adapt.
+  </p>
+
+  <h2 data-i18n="post6.cache.t">Sessions and cookies</h2>
+
+  <p data-i18n="post6.cache.body">
+    One scraper is one session: cookies set by the server are kept and sent with the following requests, which is
+    what multi-step flows on your own services need. When you want a completely fresh start, create a new scraper,
+    and close the old one when you are done with it:
+  </p>
+
+  <pre><code>s = cfstbsolver.create_scraper()
+page = s.get(url, timeout=30)
+print(dict(s.cookies))   # what this session has stored so far
+s.close()</code></pre>
+
+  <h2 data-i18n="post6.proxy.t">Proxies, retries and timeouts</h2>
+
+  <p data-i18n-html="post6.proxy.body">
+    Network conditions vary, so the scraper accepts a proxy (http, https, socks4, socks4a, socks5 or socks5h,
+    with or without credentials — a bare <code>host:port</code> becomes http) and retries with backoff.
+    Invalid proxy strings are refused with a clear <code>ValueError</code> instead of failing later, mid-request:
+  </p>
+
+  <pre><code>print(cfstbsolver.normalize_proxy_url("1.2.3.4:8080"))
+# http://1.2.3.4:8080
+
+s = cfstbsolver.create_scraper(proxies="1.2.3.4:8080", retries=3, backoff=0.05)  # example address — put your real proxy
+page = s.get(url, timeout=30)</code></pre>
+
+  <h2 data-i18n="post6.use.t">Responsible use</h2>
+
+  <p data-i18n="post6.use.body">
+    Use cfstbsolver on sites you own, on test pages, or where you otherwise have permission to automate the visit.
+    Respect each site's terms, its robots rules and reasonable rate limits, use retries gently, and prefer an
+    official API when one is offered. If a server refuses automated visits, treat that as its answer — slow down,
+    stop, or ask the site owner instead of pushing harder.
+  </p>
+
+  <h2 data-i18n="post6.names.t">The names to know</h2>
+
+  <ul>
+    <li data-i18n-html="post6.names.li1"><code>cfstbsolver.create_scraper()</code> — the factory; returns a ready-to-use session for your requests.</li>
+    <li data-i18n-html="post6.names.li2"><code>Client</code> — another fetching entry point name provided by the module.</li>
+    <li data-i18n-html="post6.names.li3"><code>ScrapeResult</code> — the uniform result of <code>scrape()</code>: status, text, title, rows and timing.</li>
+    <li data-i18n-html="post6.names.li4"><code>s.close()</code> — ends a session and releases its resources when you are done with it.</li>
+    <li data-i18n-html="post6.names.li5"><code>normalize_proxy_url()</code> / <code>normalize_proxies()</code> — proxy validation and normalisation helpers.</li>
+  </ul>
+
+  <p data-i18n-html="post6.closing">
+    cfstbsolver is created by Rimi and ships inside PythonSTB — open the Terminal, type
+    <code>import cfstbsolver</code>, and your script is ready to make advanced requests.
+    No PipManager, no downloads, no setup.
+  </p>
+</BlogPostLayout>
