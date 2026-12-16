@@ -7,7 +7,6 @@
     "nav.guides": "Guides",
     "nav.blog": "Blog",
     "nav.license": "License",
-    "nav.getapp": "Get the app",
     "hero.eyebrow": "PythonSTB · App",
     "hero.title": "<span class=\"grad-app\">Python 3.12.14</span><br><span class=\"grad\">right on your Android</span>",
     "hero.lead": "PythonSTB embeds a full CPython 3.12.14 interpreter in an Android app developed by Rimi, with hundreds of custom wheels prebuilt specially for PythonSTB. Install packages with the built-in <strong>PipManager</strong> & File Explorer, and run your scripts directly on your phone, tablet, or emulator — no PC required.",
@@ -588,7 +587,8 @@
     "guide.blogcta.eyebrow": "The Blog keeps growing",
     "guide.blogcta.t": "Want to understand even more?",
     "guide.blogcta.body": "This manual covers the app itself. The Blog is where everything else lives: a guide for every PythonSTB package, step-by-step tutorials, tips and news — and it is updated all the time with new information. Whatever you want to understand next, start in the Blog.",
-    "guide.blogcta.btn": "See and read all the packages guides for PythonSTB"
+    "guide.blogcta.btn": "See and read all the packages guides for PythonSTB",
+    "nav.home": "Home"
   },
   "de": {
     "brand.sub": "Python 3.12 für Android",
@@ -598,7 +598,6 @@
     "nav.guides": "Anleitungen",
     "nav.blog": "Blog",
     "nav.license": "Lizenz",
-    "nav.getapp": "App holen",
     "hero.eyebrow": "PythonSTB · App",
     "hero.title": "<span class=\"grad-app\">Python 3.12.14</span><br><span class=\"grad\">direkt auf deinem Android</span>",
     "hero.lead": "PythonSTB bettet einen vollständigen CPython 3.12.14-Interpreter in eine von Rimi entwickelte Android-App ein, mit Hunderten speziell für PythonSTB vorgebauten Wheels. Installiere Pakete mit dem eingebauten <strong>PipManager</strong> & Datei-Explorer und führe deine Skripte direkt auf Handy, Tablet oder Emulator aus — kein PC nötig.",
@@ -1179,7 +1178,8 @@
     "guide.blogcta.eyebrow": "Der Blog wächst weiter",
     "guide.blogcta.t": "Willst du noch mehr verstehen?",
     "guide.blogcta.body": "Dieses Handbuch behandelt die App selbst. Im Blog lebt alles andere: eine Anleitung für jedes PythonSTB-Paket, Schritt-für-Schritt-Tutorials, Tipps und Neuigkeiten — und er wird ständig mit neuen Informationen aktualisiert. Was immer du als Nächstes verstehen willst, beginne im Blog.",
-    "guide.blogcta.btn": "Alle Paket-Anleitungen für PythonSTB ansehen und lesen"
+    "guide.blogcta.btn": "Alle Paket-Anleitungen für PythonSTB ansehen und lesen",
+    "nav.home": "Startseite"
   },
   "fr": {
     "brand.sub": "Python 3.12 pour Android",
@@ -1189,7 +1189,6 @@
     "nav.guides": "Guides",
     "nav.blog": "Blog",
     "nav.license": "Licence",
-    "nav.getapp": "Obtenir l'app",
     "hero.eyebrow": "PythonSTB · App",
     "hero.title": "<span class=\"grad-app\">Python 3.12.14</span><br><span class=\"grad\">directement sur votre Android</span>",
     "hero.lead": "PythonSTB intègre un interpréteur CPython 3.12.14 complet dans une application Android développée par Rimi, avec des centaines de wheels personnalisées pré-construites spécialement pour PythonSTB. Installez des packages avec le <strong>PipManager</strong> et l'explorateur de fichiers intégrés, et exécutez vos scripts directement sur votre téléphone, tablette ou émulateur — aucun PC requis.",
@@ -1770,7 +1769,8 @@
     "guide.blogcta.eyebrow": "Le blog continue de grandir",
     "guide.blogcta.t": "Envie d'en comprendre encore plus ?",
     "guide.blogcta.body": "Ce manuel couvre l'application elle-même. Le blog, c'est là que vit tout le reste : un guide pour chaque paquet PythonSTB, des tutoriels pas à pas, des astuces et des nouvelles — et il est mis à jour tout le temps avec de nouvelles informations. Quel que soit ce que vous voulez comprendre ensuite, commencez par le blog.",
-    "guide.blogcta.btn": "Voir et lire tous les guides des paquets pour PythonSTB"
+    "guide.blogcta.btn": "Voir et lire tous les guides des paquets pour PythonSTB",
+    "nav.home": "Accueil"
   },
   "es": {
     "brand.sub": "Python 3.12 para Android",
@@ -1780,7 +1780,6 @@
     "nav.guides": "Guías",
     "nav.blog": "Blog",
     "nav.license": "Licencia",
-    "nav.getapp": "Obtener la app",
     "hero.eyebrow": "PythonSTB · App",
     "hero.title": "<span class=\"grad-app\">Python 3.12.14</span><br><span class=\"grad\">directamente en tu Android</span>",
     "hero.lead": "PythonSTB integra un intérprete CPython 3.12.14 completo en una aplicación Android desarrollada por Rimi, con cientos de wheels personalizados precompilados especialmente para PythonSTB. Instala paquetes con el <strong>PipManager</strong> y el Explorador de archivos integrados, y ejecuta tus scripts directamente en tu teléfono, tableta o emulador, sin necesidad de PC.",
@@ -2361,7 +2360,8 @@
     "guide.blogcta.eyebrow": "El blog sigue creciendo",
     "guide.blogcta.t": "¿Quieres entender aún más?",
     "guide.blogcta.body": "Este manual cubre la propia aplicación. El blog es donde vive todo lo demás: una guía para cada paquete de PythonSTB, tutoriales paso a paso, consejos y noticias, y se actualiza todo el tiempo con información nueva. Sea lo que sea lo que quieras entender a continuación, empieza en el blog.",
-    "guide.blogcta.btn": "Ver y leer todas las guías de paquetes para PythonSTB"
+    "guide.blogcta.btn": "Ver y leer todas las guías de paquetes para PythonSTB",
+    "nav.home": "Inicio"
   },
   "pt": {
     "brand.sub": "Python 3.12 para Android",
@@ -2371,7 +2371,6 @@
     "nav.guides": "Guias",
     "nav.blog": "Blog",
     "nav.license": "Licença",
-    "nav.getapp": "Obter o app",
     "hero.eyebrow": "PythonSTB · App",
     "hero.title": "<span class=\"grad-app\">Python 3.12.14</span><br><span class=\"grad\">diretamente no seu Android</span>",
     "hero.lead": "O PythonSTB integra um interpretador CPython 3.12.14 completo em um aplicativo Android desenvolvido por Rimi, com centenas de wheels personalizadas pré-compiladas especialmente para o PythonSTB. Instale pacotes com o <strong>PipManager</strong> e o Explorador de arquivos integrados e execute seus scripts diretamente no celular, tablet ou emulador — sem precisar de PC.",
@@ -2952,7 +2951,8 @@
     "guide.blogcta.eyebrow": "O blog continua crescendo",
     "guide.blogcta.t": "Quer entender ainda mais?",
     "guide.blogcta.body": "Este manual cobre o próprio aplicativo. O blog é onde todo o resto vive: um guia para cada pacote PythonSTB, tutoriais passo a passo, dicas e notícias — e ele é atualizado o tempo todo com informações novas. Seja lá o que você queira entender a seguir, comece pelo blog.",
-    "guide.blogcta.btn": "Ver e ler todos os guias de pacotes para PythonSTB"
+    "guide.blogcta.btn": "Ver e ler todos os guias de pacotes para PythonSTB",
+    "nav.home": "Início"
   },
   "it": {
     "brand.sub": "Python 3.12 per Android",
@@ -2962,7 +2962,6 @@
     "nav.guides": "Guide",
     "nav.blog": "Blog",
     "nav.license": "Licenza",
-    "nav.getapp": "Scarica l'app",
     "hero.eyebrow": "PythonSTB · App",
     "hero.title": "<span class=\"grad-app\">Python 3.12.14</span><br><span class=\"grad\">direttamente sul tuo Android</span>",
     "hero.lead": "PythonSTB integra un interprete CPython 3.12.14 completo in un'app Android sviluppata da Rimi, con centinaia di wheel personalizzate precompilate appositamente per PythonSTB. Installa i pacchetti con il <strong>PipManager</strong> e l'Esplora file integrati ed esegui i tuoi script direttamente su telefono, tablet o emulatore — nessun PC necessario.",
@@ -3543,6 +3542,7 @@
     "guide.blogcta.eyebrow": "Il blog continua a crescere",
     "guide.blogcta.t": "Vuoi capire ancora di più?",
     "guide.blogcta.body": "Questo manuale copre l'app stessa. Il blog è dove vive tutto il resto: una guida per ogni pacchetto PythonSTB, tutorial passo passo, consigli e notizie — e viene aggiornato in continuazione con nuove informazioni. Qualsiasi cosa tu voglia capire dopo, inizia dal blog.",
-    "guide.blogcta.btn": "Vedi e leggi tutte le guide ai pacchetti per PythonSTB"
+    "guide.blogcta.btn": "Vedi e leggi tutte le guide ai pacchetti per PythonSTB",
+    "nav.home": "Home"
   }
 }
