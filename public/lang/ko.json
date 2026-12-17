@@ -103,7 +103,7 @@
   "feat.plat.index.d": "PEP 503 단순 저장소",
   "page.download.title": "다운로드 — PythonSTB",
   "dl.title": "PythonSTB 가져오기",
-  "dl.note": "<strong>초안 자리표시자:</strong> 이 로컬 미리보기는 아직 실제 APK에 연결되지 않았습니다. 소유자가 게시 전에 공식 다운로드 링크를 여기에 추가할 예정입니다 — 아래 레이아웃은 최종본입니다.",
+  "dl.note": "<strong>안내:</strong> 이 로컬 미리보기는 아직 실제 APK에 연결되지 않았습니다. 이 앱의 개발자가 곧 여기에 공식 다운로드 링크를 추가할 예정입니다.",
   "dl.card1.title": "Android — 휴대폰, 태블릿 또는 에뮬레이터",
   "dl.card1.body": "Python 3.12와 PipManager를 갖춘 전체 앱으로, Android 7.0(API 24) 이상부터 Android 17(API 37+) 이상까지 실행되는 ARM64 및 x86_64 기기용입니다.",
   "dl.card1.spec3": "Python 3.12 내장",

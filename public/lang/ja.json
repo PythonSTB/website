@@ -103,7 +103,7 @@
   "feat.plat.index.d": "PEP 503シンプルリポジトリ",
   "page.download.title": "ダウンロード — PythonSTB",
   "dl.title": "PythonSTBを入手",
-  "dl.note": "<strong>ドラフトのプレースホルダ:</strong> このローカルプレビューはまだ実際のAPKにリンクしていません。公開前にオーナーがここ公式ダウンロードリンクを追加します — 下のレイアウトは最終版です。",
+  "dl.note": "<strong>お知らせ:</strong>このローカルプレビューはまだ実際のAPKにリンクしていません。このアプリの開発者がまもなくここに公式ダウンロードリンクを追加します。",
   "dl.card1.title": "Android — スマートフォン、タブレット、エミュレータ",
   "dl.card1.body": "Python 3.12とPipManagerを備えたフルアプリ。Android 7.0（API 24）以上からAndroid 17（API 37+）以降まで対応するARM64およびx86_64デバイス向けです。",
   "dl.card1.spec3": "Python 3.12内蔵",
