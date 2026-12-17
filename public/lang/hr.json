@@ -103,7 +103,7 @@
   "feat.plat.index.d": "Jednostavno PEP 503 repozitorij",
   "page.download.title": "Preuzmi — PythonSTB",
   "dl.title": "Nabavi PythonSTB",
-  "dl.note": "<strong>Skica-namještaljka:</strong> ovaj lokalni pregled još ne povezuje na pravi APK. Vlasnik će ovdje dodati službenu poveznicu za preuzimanje prije objave — raspored ispod je konačan.",
+  "dl.note": "<strong>INFORMACIJA:</strong> ovaj lokalni pregled još ne povezuje na pravi APK. Programer ove aplikacije uskoro će ovdje dodati službenu vezu za preuzimanje.",
   "dl.card1.title": "Android — telefon, tablet ili emulator",
   "dl.card1.body": "Potpuna aplikacija s Pythonom 3.12 i PipManagerom, za ARM64 i x86_64 uređaje s Androidom 7.0 (API 24) ili novijim sve do Androida 17 (API 37+) i novijih.",
   "dl.card1.spec3": "Python 3.12 unutra",
