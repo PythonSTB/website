@@ -14,7 +14,6 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
     <div class="page-head">
       <span class="eyebrow-label" data-i18n="nav.download">Download</span>
       <h1 data-i18n="dl.title">Get PythonSTB</h1>
-      <p data-i18n="dl.lead">Pick your device type below. One app install, then every package is a PipManager tap away.</p>
     </div>
 
     <div class="note" role="note">
@@ -28,10 +27,10 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
           <span class="icon-tile green">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
           </span>
-          <h3 data-i18n="dl.card1.title">Android — real phone or tablet</h3>
+          <h3 data-i18n="dl.card1.title">Android — phone or tablet or emulator</h3>
           <p data-i18n="dl.card1.body">The full app with Python 3.12 and PipManager, for ARM64 devices running Android 7.0 (API 24) or newer.</p>
           <div class="specs">
-            <span>ARM64 · arm64_v8a</span>
+            <span>ARM64 · arm64_v8a and x86_64</span>
             <span>Android API 24+</span>
             <span data-i18n="dl.card1.spec3">Python 3.12 inside</span>
           </div>
@@ -43,37 +42,6 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
             </a>
           </div>
         </div>
-
-        <div class="card dl-card">
-          <span class="icon-tile blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </span>
-          <h3 data-i18n="dl.card2.title">Android — emulator (x86_64)</h3>
-          <p data-i18n="dl.card2.body">The same app for development in an Android emulator on your computer. Wheels for this build use the x86_64 tag.</p>
-          <div class="specs">
-            <span>x86_64</span>
-            <span>Android API 24+</span>
-            <span data-i18n="dl.card2.spec3">For dev & testing</span>
-          </div>
-          <div class="dl-foot">
-            <!-- TODO: replace href="#" with the real APK download URL -->
-            <a class="btn btn-ghost" href="#">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="dl.card2.btn">Download for emulator</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card mt-lg" style="display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
-        <div>
-          <h3 style="margin-bottom:6px;" data-i18n="dl.cat.title">Browse the packages first</h3>
-          <p data-i18n="dl.cat.body">The wheel catalog is a PEP 503 simple repository — numpy, pandas, scipy, pillow, duckdb, opencv and many more, ready to install by name.</p>
-        </div>
-        <a class="btn btn-ghost" href="/pypi312/wheels/">
-          <span data-i18n="dl.cat.btn">Open the wheel catalog</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
       </div>
     </section>
 
