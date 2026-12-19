@@ -227,7 +227,7 @@
   "post1.follow.t": "如何跟进",
   "post1.follow.li1": "新包发布将在这里宣布。",
   "post1.follow.li2": "实用技巧(例如<a href=\"/blog/installing-packages-with-pipmanager/\">PipManager 指南</a>)将发布在本博客和<a href=\"/guides/\">指南</a>板块。",
-  "post1.follow.li3": "完整包列表始终位于 <a href=\"/pypi312/wheels/\">wheel 目录</a>中。",
+  "post1.follow.li3": "完整包列表始终位于 <a href=\"/pypi312/\">wheel 目录</a>中。",
   "post1.closing": "感谢光临——现在去安装点什么吧。",
   "post2.h1": "用 PipManager 安装包",
   "post2.intro": "PipManager 是 PythonSTB 内置的包管理器。它是在 Android 上添加 Python 包的正常方式——无需命令行。",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "本手册涵盖应用本身。博客则是其他一切的所在:每个 PythonSTB 包的指南、一步步教程、技巧和新闻——并且持续用新信息更新。接下来想了解什么，就从博客开始。",
   "guide.blogcta.btn": "查看并阅读所有 PythonSTB 包指南",
   "nav.home": "主页",
-  "hero.nameNote": "<strong>PythonSTB</strong> 代表 <strong>Simply The Best</strong>——Python, Simply The Best。<br>STB并不代表 Set-Top Box。",
+  "hero.nameNote": "<strong>PythonSTB</strong> 代表 <strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong><br>— Python, Simply The Best —<br>STB并不代表 Set-Top Box。",
   "post5.method1": "付款方式 1",
   "post5.method2": "付款方式 2",
   "post5.method3": "付款方式 3"
