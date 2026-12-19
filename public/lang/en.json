@@ -227,7 +227,7 @@
   "post1.follow.t": "How to follow along",
   "post1.follow.li1": "New package releases will be announced here.",
   "post1.follow.li2": "Practical tips (like the <a href=\"/blog/installing-packages-with-pipmanager/\">PipManager guide</a>) will live on this blog and in the <a href=\"/guides/\">Guides</a> section.",
-  "post1.follow.li3": "The full package list always lives in the <a href=\"/pypi312/wheels/\">wheel catalog</a>.",
+  "post1.follow.li3": "The full package list always lives in the <a href=\"/pypi312/\">wheel catalog</a>.",
   "post1.closing": "Thanks for stopping by — now go install something.",
   "post2.h1": "Installing packages with PipManager",
   "post2.intro": "PipManager is the built-in package manager inside PythonSTB. It is the normal way to add Python packages on Android — no command line required.",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "This manual covers the app itself. The Blog is where everything else lives: a guide for every PythonSTB package, step-by-step tutorials, tips and news — and it is updated all the time with new information. Whatever you want to understand next, start in the Blog.",
   "guide.blogcta.btn": "See and read all the packages guides for PythonSTB",
   "nav.home": "Home",
-  "hero.nameNote": "<strong>PythonSTB</strong> stands for <strong>Simply The Best</strong> — Python, Simply The Best.<br>STB does not mean Set-Top Box.",
+  "hero.nameNote": "<strong>PythonSTB</strong> stands for <strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong><br>— Python, Simply The Best —<br>STB does not mean Set-Top Box.",
   "post5.method1": "PAY METHOD 1",
   "post5.method2": "PAY METHOD 2",
   "post5.method3": "PAY METHOD 3"

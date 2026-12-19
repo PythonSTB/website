@@ -227,7 +227,7 @@
   "post1.follow.t": "Kako pratiti",
   "post1.follow.li1": "Ovdje će se najavljivati nova izdanja paketa.",
   "post1.follow.li2": "Praktični savjeti (poput <a href=\"/blog/installing-packages-with-pipmanager/\">vodiča za PipManager</a>) živjet će na ovom blogu i u odjeljku <a href=\"/guides/\">Vodiči</a>.",
-  "post1.follow.li3": "Potpuni popis paketa uvijek živi u <a href=\"/pypi312/wheels/\">katalogu wheelova</a>.",
+  "post1.follow.li3": "Potpuni popis paketa uvijek živi u <a href=\"/pypi312/\">katalogu wheelova</a>.",
   "post1.closing": "Hvala na posjeti — sada idite i nešto instalirajte.",
   "post2.h1": "Instaliranje paketa s PipManagerom",
   "post2.intro": "PipManager je ugrađeni upravitelj paketa unutar PythonSTB-a. To je uobičajen način dodavanja Python paketa na Androidu — naredbeni redak nije potreban.",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "Ovaj priručnik pokriva samu aplikaciju. Blog je mjesto gdje živi sve ostalo: vodič za svaki PythonSTB paket, vodiči korak po korak, savjeti i novosti — i neprestano se ažurira novim informacijama. Što god želite sljedeće razumjeti, počnite na blogu.",
   "guide.blogcta.btn": "Pogledajte i pročitajte sve vodiče za pakete za PythonSTB",
   "nav.home": "Početna",
-  "hero.nameNote": "<strong>PythonSTB</strong> znači <strong>Simply The Best</strong> — Python, Simply The Best.<br>STB ne znači Set-Top Box.",
+  "hero.nameNote": "<strong>PythonSTB</strong> znači <strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong><br>— Python, Simply The Best —<br>STB ne znači Set-Top Box.",
   "post5.method1": "NAČIN PLAĆANJA 1",
   "post5.method2": "NAČIN PLAĆANJA 2",
   "post5.method3": "NAČIN PLAĆANJA 3"

@@ -227,7 +227,7 @@
   "post1.follow.t": "フォローの方法",
   "post1.follow.li1": "新しいパッケージのリリースはここで発表されます。",
   "post1.follow.li2": "実践的なヒント(<a href=\"/blog/installing-packages-with-pipmanager/\">PipManagerガイド</a>など)は、このブログと<a href=\"/guides/\">ガイド</a>セクションに掲載されます。",
-  "post1.follow.li3": "パッケージの全一覧は常に<a href=\"/pypi312/wheels/\">wheelカタログ</a>にあります。",
+  "post1.follow.li3": "パッケージの全一覧は常に<a href=\"/pypi312/\">wheelカタログ</a>にあります。",
   "post1.closing": "お立ち寄りありがとうございます — さあ、何かインストールしましょう。",
   "post2.h1": "PipManagerでのパッケージインストール",
   "post2.intro": "PipManagerはPythonSTBに組み込まれたパッケージマネージャです。AndroidでPythonパッケージを追加する通常の方法です — コマンドラインは不要です。",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "このマニュアルはアプリ自体をカバーしています。ブログにはそれ以外のすべてが存在します:すべてのPythonSTBパッケージのガイド、ステップバイステップのチュートリアル、ヒント、ニュース — そして新しい情報で絶えず更新されます。次に理解したいことがあれば、ブログから始めてください。",
   "guide.blogcta.btn": "PythonSTBのすべてのパッケージガイドを見て読む",
   "nav.home": "ホーム",
-  "hero.nameNote": "<strong>PythonSTB</strong>は<strong>Simply The Best</strong>の略です — Python, Simply The Best。<br>STBはSet-Top Boxではありません。",
+  "hero.nameNote": "<strong>PythonSTB</strong>は<strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong>の略です<br>— Python, Simply The Best —<br>STBはSet-Top Boxではありません。",
   "post5.method1": "支払い方法 1",
   "post5.method2": "支払い方法 2",
   "post5.method3": "支払い方法 3"

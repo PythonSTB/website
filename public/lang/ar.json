@@ -227,7 +227,7 @@
   "post1.follow.t": "كيف تتابع",
   "post1.follow.li1": "ستُعلَن إصدارات الحزم الجديدة هنا.",
   "post1.follow.li2": "ستعيش النصائح العملية (مثل <a href=\"/blog/installing-packages-with-pipmanager/\">دليل PipManager</a>) في هذه المدونة وفي قسم <a href=\"/guides/\">الأدلة</a>.",
-  "post1.follow.li3": "قائمة الحزم الكاملة تعيش دائمًا في <a href=\"/pypi312/wheels/\">كتالوج العجلات</a>.",
+  "post1.follow.li3": "قائمة الحزم الكاملة تعيش دائمًا في <a href=\"/pypi312/\">كتالوج العجلات</a>.",
   "post1.closing": "شكرًا لمرورك — الآن اذهب وثبّت شيئًا.",
   "post2.h1": "تثبيت الحزم باستخدام PipManager",
   "post2.intro": "PipManager هو مدير الحزم المدمج داخل PythonSTB. إنه الطريقة العادية لإضافة حزم Python على Android — دون الحاجة إلى سطر أوامر.",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "يغطي هذا الدليل التطبيق نفسه. المدونة هي حيث يعيش كل شيء آخر: دليل لكل حزمة PythonSTB، ودروس خطوة بخطوة، ونصائح وأخبار — وتُحدَّث باستمرار بمعلومات جديدة. أيًّا كان ما تريد فهمه تاليًا، ابدأ من المدونة.",
   "guide.blogcta.btn": "شاهد واقرأ كل أدلة حزم PythonSTB",
   "nav.home": "الرئيسية",
-  "hero.nameNote": "<strong>PythonSTB</strong> تعني <strong>Simply The Best</strong> — Python، Simply The Best.<br>لا تعني STB عبارة Set-Top Box.",
+  "hero.nameNote": "<strong>PythonSTB</strong> تعني <strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong><br>— Python، Simply The Best —<br>لا تعني STB عبارة Set-Top Box.",
   "post5.method1": "طريقة الدفع 1",
   "post5.method2": "طريقة الدفع 2",
   "post5.method3": "طريقة الدفع 3"

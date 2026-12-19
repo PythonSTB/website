@@ -227,7 +227,7 @@
   "post1.follow.t": "कैसे जुड़ें",
   "post1.follow.li1": "नए पैकेज रिलीज़ यहाँ घोषित किए जाएँगे।",
   "post1.follow.li2": "व्यावहारिक सुझाव (जैसे <a href=\"/blog/installing-packages-with-pipmanager/\">PipManager गाइड</a>) इस ब्लॉग और <a href=\"/guides/\">Guides</a> खंड में रहेंगे।",
-  "post1.follow.li3": "पूरी पैकेज सूची हमेशा <a href=\"/pypi312/wheels/\">व्हील कैटलॉग</a> में रहती है।",
+  "post1.follow.li3": "पूरी पैकेज सूची हमेशा <a href=\"/pypi312/\">व्हील कैटलॉग</a> में रहती है।",
   "post1.closing": "आने के लिए धन्यवाद — अब कुछ इंस्टॉल करें।",
   "post2.h1": "PipManager से पैकेज इंस्टॉल करना",
   "post2.intro": "PipManager PythonSTB के अंदर का अंतर्निहित पैकेज मैनेजर है। यह Android पर Python पैकेज जोड़ने का सामान्य तरीका है — कमांड लाइन की कोई ज़रूरत नहीं।",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "यह मैनुअल ऐप को ही कवर करता है। Blog वह जगह है जहाँ बाकी सब रहता है: हर PythonSTB पैकेज के लिए गाइड, कदम-दर-कदम ट्यूटोरियल, सुझाव और समाचार — और नई जानकारी से लगातार अपडेट होता है। आगे जो समझना चाहते हैं, Blog से शुरू करें।",
   "guide.blogcta.btn": "PythonSTB पैकेजों के सभी गाइड देखें और पढ़ें",
   "nav.home": "होम",
-  "hero.nameNote": "<strong>PythonSTB</strong> का अर्थ है <strong>Simply The Best</strong> — Python, Simply The Best।<br>STB का अर्थ Set-Top Box नहीं है।",
+  "hero.nameNote": "<strong>PythonSTB</strong> का अर्थ है <strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong><br>— Python, Simply The Best —<br>STB का अर्थ Set-Top Box नहीं है।",
   "post5.method1": "भुगतान विधि 1",
   "post5.method2": "भुगतान विधि 2",
   "post5.method3": "भुगतान विधि 3"
