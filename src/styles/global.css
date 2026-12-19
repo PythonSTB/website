@@ -208,7 +208,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; line-height: 1.2; color: var(--heading
 
 /* ---------- Sections ---------- */
 
-section.block { padding: 52px 0; }
+section.block { padding: 28px 0; }
 section.block h2 { font-size: clamp(26px, 3.6vw, 34px); margin: 0 0 10px; font-weight: 800; }
 section.block .sub { color: var(--muted); margin: 0 0 30px; max-width: 740px; font-size: 17px; }
 .eyebrow-label {
@@ -521,6 +521,9 @@ pre.code-block {
 }
 .dl-card .dl-foot { margin-top: 22px; }
 
+/* Download page sections: tighter spacing so the removed note leaves no empty gaps */
+.dl-page section.block { padding: 16px 0; }
+
 /* ---------- Blog ---------- */
 
 .post-list { display: grid; gap: 18px; }
@@ -565,7 +568,7 @@ article.content p > code, article.content li > code {
 
 .site-footer {
   border-top: 1px solid var(--border-soft);
-  margin-top: 80px; padding: 56px 0 34px;
+  margin-top: 0; padding: 36px 0 34px;
   background: linear-gradient(180deg, rgba(255,255,255,.02), transparent), var(--bg-soft);
 }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; }
@@ -595,7 +598,7 @@ article.content p > code, article.content li > code {
   .main-nav { gap: 2px; }
   .main-nav a { padding: 8px 10px; font-size: 14.5px; }
   .hero { padding-top: 0; }
-  section.block { padding: 40px 0; }
+  section.block { padding: 24px 0; }
   .step { flex-direction: column; gap: 12px; }
 }
 
@@ -705,7 +708,7 @@ input, button, select, textarea { font: inherit; }
   .page-head { padding-top: 44px; }
   .page-head h1 { font-size: clamp(28px, 8vw, 42px); }
   .page-head p, section.block .sub { font-size: 16px; }
-  section.block { padding: 38px 0; }
+  section.block { padding: 24px 0; }
   .card { padding: 22px; }
   .icon-tile { width: 46px; height: 46px; margin-bottom: 14px; }
   .stat .value { font-size: 26px; }
@@ -719,7 +722,7 @@ input, button, select, textarea { font: inherit; }
   .cta-band { padding: 40px 22px; }
   article.content { padding: 42px 18px 18px; }
   article.content h1 { font-size: 30px; }
-  .site-footer { margin-top: 54px; padding: 44px 0 28px; }
+  .site-footer { margin-top: 0; padding: 32px 0 28px; }
 }
 
 /* Small phones: compact header, full-width buttons, 2-up stats */
@@ -774,7 +777,7 @@ input, button, select, textarea { font: inherit; }
   .hero { padding: 0 0 12px; }
   .hero img.logo { width: 64px; height: 64px; border-radius: 18px; margin-bottom: 14px; }
   .page-head { padding-top: 30px; }
-  section.block { padding: 28px 0; }
+  section.block { padding: 20px 0; }
 }
 
 /* ---------- Mobile hamburger menu (pure CSS, no JavaScript) ---------- */
