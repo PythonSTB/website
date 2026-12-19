@@ -103,7 +103,6 @@
   "feat.plat.index.d": "مستودع PEP 503 بسيط",
   "page.download.title": "التنزيل — PythonSTB",
   "dl.title": "احصل على PythonSTB",
-  "dl.note": "<strong>معلومات:</strong> هذه المعاينة المحلية لا ترتبط بعد بـ APK حقيقي. سيضيف مطور هذا التطبيق قريبًا رابط التنزيل الرسمي هنا.",
   "dl.card1.title": "Android — هاتف أو جهاز لوحي أو محاكي",
   "dl.card1.body": "التطبيق الكامل مع Python 3.12 وPipManager، لأجهزة ARM64 وx86_64 التي تعمل بنظام Android 7.0 (API 24) أو أحدث حتى Android 17 (API 37+) وما فوق.",
   "dl.card1.spec3": "Python 3.12 في الداخل",

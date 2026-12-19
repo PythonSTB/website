@@ -103,7 +103,6 @@
   "feat.plat.index.d": "Jednoduchý repozitář PEP 503",
   "page.download.title": "Stáhnout — PythonSTB",
   "dl.title": "Získat PythonSTB",
-  "dl.note": "<strong>INFORMACE:</strong> tento místní náhled zatím neodkazuje na žádný skutečný soubor APK. Vývojář této aplikace sem brzy přidá oficiální odkaz ke stažení.",
   "dl.card1.title": "Android — telefon, tablet nebo emulátor",
   "dl.card1.body": "Plná aplikace s Pythonem 3.12 a PipManagerem pro zařízení ARM64 a x86_64 se systémem Android 7.0 (API 24) nebo novějším až po Android 17 (API 37+) a vyšší.",
   "dl.card1.spec3": "Python 3.12 uvnitř",

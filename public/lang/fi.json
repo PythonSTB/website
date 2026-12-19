@@ -103,7 +103,6 @@
   "feat.plat.index.d": "PEP 503 -yksinkertainen arkisto",
   "page.download.title": "Lataa — PythonSTB",
   "dl.title": "Hanki PythonSTB",
-  "dl.note": "<strong>TIETO:</strong> tämä paikallinen esikatselu ei vielä linkitä oikeaan APK-tiedostoon. Sovelluksen kehittäjä lisää virallisen latauslinkin tähän pian.",
   "dl.card1.title": "Android — puhelin, tabletti tai emulaattori",
   "dl.card1.body": "Täysi sovellus Python 3.12:lla ja PipManagerilla ARM64- ja x86_64-laitteille, joissa on Android 7.0 (API 24) tai uudempi aina Android 17:een (API 37+) ja sitä ylemmäs.",
   "dl.card1.spec3": "Python 3.12 sisällä",

@@ -103,7 +103,6 @@
   "feat.plat.index.d": "PEP 503 egyszerű tároló",
   "page.download.title": "Letöltés — PythonSTB",
   "dl.title": "PythonSTB letöltése",
-  "dl.note": "<strong>INFORMÁCIÓ:</strong> ez a helyi előnézet még nem kapcsolódik valódi APK-hoz. Az alkalmazás fejlesztője hamarosan ide teszi a hivatalos letöltési hivatkozást.",
   "dl.card1.title": "Android — telefon, táblagép vagy emulátor",
   "dl.card1.body": "A teljes alkalmazás Python 3.12-vel és PipManagerrel, ARM64 és x86_64 eszközökhöz, amelyek Android 7.0-t (API 24) vagy újabbat futtatnak, egészen az Android 17-ig (API 37+) és azon túl.",
   "dl.card1.spec3": "Beépített Python 3.12",

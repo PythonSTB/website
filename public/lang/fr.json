@@ -103,7 +103,6 @@
   "feat.plat.index.d": "Dépôt simple PEP 503",
   "page.download.title": "Télécharger — PythonSTB",
   "dl.title": "Télécharger PythonSTB",
-  "dl.note": "<strong>INFORMATION :</strong> cet aperçu local ne pointe pas encore vers un vrai APK. Le développeur de cette application ajoutera ici bientôt le lien de téléchargement officiel.",
   "dl.card1.title": "Android — téléphone, tablette ou émulateur",
   "dl.card1.body": "L'application complète avec Python 3.12 et PipManager, pour les appareils ARM64 et x86_64 exécutant Android 7.0 (API 24) ou supérieur jusqu'à Android 17 (API 37+) et au-delà.",
   "dl.card1.spec3": "Python 3.12 intégré",
