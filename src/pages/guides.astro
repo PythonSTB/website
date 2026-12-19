@@ -396,19 +396,12 @@ print("sum:", data.sum())`}</pre>
       <h2 data-i18n="guide.s6.title">Installing from code (extra-index-url)</h2>
       <p class="sub" data-i18n="guide.s6.sub">Point pip at the PythonSTB catalog directly — from a shell or from Python itself:</p>
       <div class="code-window">
-        <div class="code-head"><span class="dots"><span></span><span></span><span></span></span> shell</div>
-        <pre>pip install --extra-index-url https://pythonstb.github.io/pypi312/wheels/ numpy</pre>
-      </div>
-      <div class="code-window">
         <div class="code-head"><span class="dots"><span></span><span></span><span></span></span> python</div>
         <pre>{`import subprocess
 import sys
 
-GITHUB_INDEX = "https://pythonstb.github.io/pypi312/wheels/"
-
 subprocess.check_call([
     sys.executable, "-m", "pip", "install",
-    "--extra-index-url", GITHUB_INDEX,
     "numpy", "pandas", "duckdb",
 ])`}</pre>
       </div>

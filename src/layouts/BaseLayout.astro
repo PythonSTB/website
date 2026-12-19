@@ -59,19 +59,33 @@ const year = new Date().getFullYear();
             <button type="button" data-lang-code="en">English <span class="lang-code">EN</span></button>
             <button type="button" data-lang-code="de">Deutsch <span class="lang-code">DE</span></button>
             <button type="button" data-lang-code="fr">Français <span class="lang-code">FR</span></button>
-            <button type="button" data-lang-code="es">Español <span class="lang-code">ES</span></button>
-            <button type="button" data-lang-code="pt">Português <span class="lang-code">PT</span></button>
             <button type="button" data-lang-code="it">Italiano <span class="lang-code">IT</span></button>
-            <button type="button" data-lang-code="ru">Русский <span class="lang-code">RU</span></button>
-            <button type="button" data-lang-code="sq">Shqip <span class="lang-code">SQ</span></button>
-            <button type="button" data-lang-code="hr">Hrvatski <span class="lang-code">HR</span></button>
+            <button type="button" data-lang-code="nl">Nederlands <span class="lang-code">NL</span></button>
+            <button type="button" data-lang-code="pt">Português <span class="lang-code">PT</span></button>
+            <button type="button" data-lang-code="es">Español <span class="lang-code">ES</span></button>
             <button type="button" data-lang-code="tr">Türkçe <span class="lang-code">TR</span></button>
+            <button type="button" data-lang-code="ro">Română <span class="lang-code">RO</span></button>
+            <button type="button" data-lang-code="fi">Suomi <span class="lang-code">FI</span></button>
+            <button type="button" data-lang-code="nb">Norsk <span class="lang-code">NB</span></button>
+            <button type="button" data-lang-code="sv">Svenska <span class="lang-code">SV</span></button>
+            <button type="button" data-lang-code="lt">Lietuvių <span class="lang-code">LT</span></button>
+            <button type="button" data-lang-code="ru">Русский <span class="lang-code">RU</span></button>
+            <button type="button" data-lang-code="el">Ελληνικά <span class="lang-code">EL</span></button>
+            <button type="button" data-lang-code="uk">Українська <span class="lang-code">UK</span></button>
+            <button type="button" data-lang-code="hr">Hrvatski <span class="lang-code">HR</span></button>
+            <button type="button" data-lang-code="sk">Slovenčina <span class="lang-code">SK</span></button>
+            <button type="button" data-lang-code="bg">Български <span class="lang-code">BG</span></button>
+            <button type="button" data-lang-code="cs">Čeština <span class="lang-code">CS</span></button>
+            <button type="button" data-lang-code="hu">Magyar <span class="lang-code">HU</span></button>
             <button type="button" data-lang-code="pl">Polski <span class="lang-code">PL</span></button>
-            <button type="button" data-lang-code="ja">日本語 <span class="lang-code">JA</span></button>
+            <button type="button" data-lang-code="da">Dansk <span class="lang-code">DA</span></button>
+            <button type="button" data-lang-code="sq">Shqip <span class="lang-code">SQ</span></button>
+            <button type="button" data-lang-code="mk">Македонски <span class="lang-code">MK</span></button>
             <button type="button" data-lang-code="zh-CN">简体中文 <span class="lang-code">ZH</span></button>
+            <button type="button" data-lang-code="ja">日本語 <span class="lang-code">JA</span></button>
+            <button type="button" data-lang-code="ko">한국어 <span class="lang-code">KO</span></button>
             <button type="button" data-lang-code="ar">العربية <span class="lang-code">AR</span></button>
             <button type="button" data-lang-code="hi">हिन्दी <span class="lang-code">HI</span></button>
-            <button type="button" data-lang-code="ko">한국어 <span class="lang-code">KO</span></button>
           </div>
         </div>
       </div>
@@ -111,7 +125,7 @@ const year = new Date().getFullYear();
 
           <div class="footer-col">
             <h4 data-i18n="footer.packages">Packages</h4>
-            <a href="/pypi312/wheels/" data-i18n="footer.wheelcatalog">Wheel catalog</a>
+            <a href="/pypi312/" data-i18n="footer.wheelcatalog">Wheel catalog</a>
             <a href="/pypi312/wheels/numpy/">numpy</a>
             <a href="/pypi312/wheels/pandas/">pandas</a>
             <a href="/pypi312/wheels/scipy/">scipy</a>
@@ -136,7 +150,7 @@ const year = new Date().getFullYear();
     </footer>
 
     <script define:vars={{ base }}>
-      const LANG_CODES = ['en', 'de', 'fr', 'es', 'pt', 'it', 'ru', 'sq', 'hr', 'tr', 'pl', 'ja', 'zh-CN', 'ar', 'hi', 'ko'];
+      const LANG_CODES = ['en', 'de', 'fr', 'it', 'nl', 'pt', 'es', 'tr', 'ro', 'fi', 'nb', 'sv', 'lt', 'ru', 'el', 'uk', 'hr', 'sk', 'bg', 'cs', 'hu', 'pl', 'da', 'sq', 'mk', 'zh-CN', 'ja', 'ko', 'ar', 'hi'];
       const BASE = (base || '/').replace(/\/$/, '');
       const langCache = {};
       let currentCode = 'en';
@@ -156,6 +170,7 @@ const year = new Date().getFullYear();
             try { primary = new Intl.Locale(cand.trim()).language || ''; }
             catch (e) { primary = cand.trim().toLowerCase().replace('_', '-').split('-')[0]; }
             if (primary === 'zh') return 'zh-CN';
+            if (primary === 'nn' || primary === 'no') return 'nb';
             if (LANG_CODES.includes(primary)) return primary;
           }
         } catch (e) {}
@@ -254,6 +269,21 @@ const year = new Date().getFullYear();
             langMenu.classList.remove('open');
             langBtn.setAttribute('aria-expanded', 'false');
           });
+        });
+      }
+
+      const navToggle = document.getElementById('nav-toggle');
+      if (navToggle) {
+        const mainNav = document.querySelector('.main-nav');
+        const navBurger = document.querySelector('.nav-burger');
+        document.addEventListener('click', (ev) => {
+          if (!navToggle.checked) return;
+          if (ev.target === navToggle) return;
+          if ((mainNav && mainNav.contains(ev.target)) || (navBurger && navBurger.contains(ev.target))) return;
+          navToggle.checked = false;
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape') navToggle.checked = false;
         });
       }
 
