@@ -103,7 +103,6 @@
   "feat.plat.index.d": "Едноставен репозиториум PEP 503",
   "page.download.title": "Преземи — PythonSTB",
   "dl.title": "Земи го PythonSTB",
-  "dl.note": "<strong>ИНФОРМАЦИЈА:</strong> овој локален преглед засега не води до вистински APK. Развивачот на оваа апликација наскоро ќе ја додаде овде официјалната врска за преземање.",
   "dl.card1.title": "Android — телефон, таблет или емулатор",
   "dl.card1.body": "Целата апликација со Python 3.12 и PipManager, за уреди ARM64 и x86_64 што користат Android 7.0 (API 24) или понов, до Android 17 (API 37+) и понатаму.",
   "dl.card1.spec3": "Python 3.12 внатре",

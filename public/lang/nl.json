@@ -103,7 +103,6 @@
   "feat.plat.index.d": "Eenvoudige PEP 503-repository",
   "page.download.title": "Downloaden — PythonSTB",
   "dl.title": "Download PythonSTB",
-  "dl.note": "<strong>INFORMATIE:</strong> deze lokale preview linkt nog niet naar een echte APK. De ontwikkelaar van deze app voegt hier binnenkort de officiële downloadlink toe.",
   "dl.card1.title": "Android — telefoon, tablet of emulator",
   "dl.card1.body": "De volledige app met Python 3.12 en PipManager, voor ARM64- en x86_64-apparaten met Android 7.0 (API 24) of nieuwer, tot en met Android 17 (API 37+) en hoger.",
   "dl.card1.spec3": "Python 3.12 in de app",

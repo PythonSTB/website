@@ -103,7 +103,6 @@
   "feat.plat.index.d": "PEP 503 basit deposu",
   "page.download.title": "İndir — PythonSTB",
   "dl.title": "PythonSTB'yi Edinin",
-  "dl.note": "<strong>BİLGİ:</strong> bu yerel önizleme henüz gerçek bir APK'ya bağlanmıyor. Bu uygulamanın geliştiricisi resmi indirme bağlantısını buraya yakında ekleyecek.",
   "dl.card1.title": "Android — telefon, tablet veya emülatör",
   "dl.card1.body": "Python 3.12 ve PipManager içeren tam uygulama; Android 7.0 (API 24) veya daha yenisinden Android 17 (API 37+) ve üstüne kadar ARM64 ve x86_64 cihazlar için.",
   "dl.card1.spec3": "İçinde Python 3.12",

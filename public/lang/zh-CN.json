@@ -103,7 +103,6 @@
   "feat.plat.index.d": "PEP 503 简单仓库",
   "page.download.title": "下载 — PythonSTB",
   "dl.title": "获取 PythonSTB",
-  "dl.note": "<strong>重要信息：</strong>此本地预览暂未链接到真实 APK。此应用的开发者将很快在这里添加官方下载链接。",
   "dl.card1.title": "Android——手机、平板或模拟器",
   "dl.card1.body": "完整应用，内置 Python 3.12 和 PipManager，适用于运行 Android 7.0（API 24）或更高版本直至 Android 17（API 37+）及以上的 ARM64 和 x86_64 设备。",
   "dl.card1.spec3": "内含 Python 3.12",

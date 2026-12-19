@@ -103,7 +103,6 @@
   "feat.plat.index.d": "Jednoduché úložisko PEP 503",
   "page.download.title": "Stiahnutie — PythonSTB",
   "dl.title": "Stiahnuť PythonSTB",
-  "dl.note": "<strong>INFORMÁCIA:</strong> tento lokálny náhľad zatiaľ neodkazuje na skutočný súbor APK. Vývojár tejto aplikácie sem čoskoro pridá oficiálny odkaz na stiahnutie.",
   "dl.card1.title": "Android — telefón, tablet alebo emulátor",
   "dl.card1.body": "Úplná aplikácia s Pythonom 3.12 a PipManagerom pre zariadenia ARM64 a x86_64 so systémom Android 7.0 (API 24) alebo novším až po Android 17 (API 37+) a vyšším.",
   "dl.card1.spec3": "Zabudovaný Python 3.12",

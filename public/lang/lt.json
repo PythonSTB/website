@@ -103,7 +103,6 @@
   "feat.plat.index.d": "PEP 503 paprastoji saugykla",
   "page.download.title": "Atsisiuntimas — PythonSTB",
   "dl.title": "Gauti PythonSTB",
-  "dl.note": "<strong>INFORMACIJA:</strong> ši vietinė peržiūra dar nesusieta su tikra APK. Šios programėlės kūrėjas netrukus čia pridės oficialią atsisiuntimo nuorodą.",
   "dl.card1.title": "„Android“ — telefonas, planšetinis kompiuteris arba emuliatorius",
   "dl.card1.body": "Pilna programėlė su „Python 3.12“ ir „PipManager“, skirta ARM64 ir x86_64 įrenginiams, veikiantiems „Android 7.0“ (API 24) arba naujesnėje versijoje iki „Android 17“ (API 37+) ir naujesnėse.",
   "dl.card1.spec3": "„Python 3.12“ viduje",
