@@ -227,7 +227,7 @@
   "post1.follow.t": "Si të ndiqni",
   "post1.follow.li1": "Publikimet e reja të paketave do të njoftohen këtu.",
   "post1.follow.li2": "Këshilla praktike (si <a href=\"/blog/installing-packages-with-pipmanager/\">udhëzuesi i PipManager</a>) do të jetojnë në këtë blog dhe në seksionin <a href=\"/guides/\">Udhëzuesit</a>.",
-  "post1.follow.li3": "Lista e plotë e paketave jeton gjithmonë në <a href=\"/pypi312/wheels/\">katalogun e wheel-eve</a>.",
+  "post1.follow.li3": "Lista e plotë e paketave jeton gjithmonë në <a href=\"/pypi312/\">katalogun e wheel-eve</a>.",
   "post1.closing": "Faleminderit për ndalesën — tani shkoni dhe instaloni diçka.",
   "post2.h1": "Instalimi i paketave me PipManager",
   "post2.intro": "PipManager është menaxhuesi i integruar i paketave brenda PythonSTB. Është mënyra normale për të shtuar paketa Python në Android — nuk kërkohet linja e komandës.",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "Ky manual mbulon vetë aplikacionin. Blogu është vendi ku jeton gjithçka tjetër: një udhëzues për çdo paketë PythonSTB, tutoriale hap pas hapi, këshilla dhe lajme — dhe përditësohet gjithë kohën me informacione të reja. Çfarëdo që dëshironi të kuptoni më tej, filloni nga Blogu.",
   "guide.blogcta.btn": "Shikoni dhe lexoni të gjithë udhëzuesit e paketave për PythonSTB",
   "nav.home": "Kryefaqja",
-  "hero.nameNote": "<strong>PythonSTB</strong> do të thotë <strong>Simply The Best</strong> — Python, Simply The Best.<br>STB nuk do të thotë Set-Top Box.",
+  "hero.nameNote": "<strong>PythonSTB</strong> do të thotë <strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong><br>— Python, Simply The Best —<br>STB nuk do të thotë Set-Top Box.",
   "post5.method1": "MËNYRA E PAGESËS 1",
   "post5.method2": "MËNYRA E PAGESËS 2",
   "post5.method3": "MËNYRA E PAGESËS 3"

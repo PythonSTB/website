@@ -227,7 +227,7 @@
   "post1.follow.t": "Как следить за новостями",
   "post1.follow.li1": "Здесь будут анонсироваться новые релизы пакетов.",
   "post1.follow.li2": "Практические советы (например, <a href=\"/blog/installing-packages-with-pipmanager/\">руководство по PipManager</a>) будут жить в этом блоге и в разделе <a href=\"/guides/\">Руководства</a>.",
-  "post1.follow.li3": "Полный список пакетов всегда живёт в <a href=\"/pypi312/wheels/\">каталоге колёс</a>.",
+  "post1.follow.li3": "Полный список пакетов всегда живёт в <a href=\"/pypi312/\">каталоге колёс</a>.",
   "post1.closing": "Спасибо за визит — теперь идите и что-нибудь установите.",
   "post2.h1": "Установка пакетов с PipManager",
   "post2.intro": "PipManager — это встроенный пакетный менеджер внутри PythonSTB. Это обычный способ добавлять Python-пакеты на Android — командная строка не требуется.",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "Это руководство охватывает само приложение. Блог — это место, где живёт всё остальное: руководство по каждому пакету PythonSTB, пошаговые учебники, советы и новости, — и он постоянно обновляется новой информацией. Что бы вы ни хотели понять дальше, начните с блога.",
   "guide.blogcta.btn": "Смотреть и читать все руководства по пакетам для PythonSTB",
   "nav.home": "Главная",
-  "hero.nameNote": "<strong>PythonSTB</strong> означает <strong>Simply The Best</strong> — Python, Simply The Best.<br>STB не означает Set-Top Box.",
+  "hero.nameNote": "<strong>PythonSTB</strong> означает <strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong><br>— Python, Simply The Best —<br>STB не означает Set-Top Box.",
   "post5.method1": "СПОСОБ ОПЛАТЫ 1",
   "post5.method2": "СПОСОБ ОПЛАТЫ 2",
   "post5.method3": "СПОСОБ ОПЛАТЫ 3"

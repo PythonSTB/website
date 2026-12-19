@@ -227,7 +227,7 @@
   "post1.follow.t": "Nasıl takip edilir",
   "post1.follow.li1": "Yeni paket sürümleri burada duyurulacak.",
   "post1.follow.li2": "Pratik ipuçları (<a href=\"/blog/installing-packages-with-pipmanager/\">PipManager kılavuzu</a> gibi) bu blogda ve <a href=\"/guides/\">Kılavuzlar</a> bölümünde yaşayacak.",
-  "post1.follow.li3": "Tam paket listesi her zaman <a href=\"/pypi312/wheels/\">wheel kataloğunda</a> bulunur.",
+  "post1.follow.li3": "Tam paket listesi her zaman <a href=\"/pypi312/\">wheel kataloğunda</a> bulunur.",
   "post1.closing": "Uğradığınız için teşekkürler — şimdi gidip bir şeyler kurun.",
   "post2.h1": "PipManager ile paket kurma",
   "post2.intro": "PipManager, PythonSTB içindeki yerleşik paket yöneticisidir. Android'de Python paketleri eklemenin normal yoludur — komut satırı gerekmez.",
@@ -577,7 +577,7 @@
   "guide.blogcta.body": "Bu kılavuz uygulamanın kendisini kapsar. Blog ise geri kalan her şeyin yeri: her PythonSTB paketi için bir kılavuz, adım adım öğreticiler, ipuçları ve haberler — ve yeni bilgilerle sürekli güncellenir. Sırada neyi anlamak isterseniz, Blog'dan başlayın.",
   "guide.blogcta.btn": "Tüm PythonSTB paket kılavuzlarını gör ve oku",
   "nav.home": "Ana Sayfa",
-  "hero.nameNote": "<strong>PythonSTB</strong>, <strong>Simply The Best</strong> anlamına gelir — Python, Simply The Best.<br>STB, Set-Top Box anlamına gelmez.",
+  "hero.nameNote": "<strong>PythonSTB</strong>, <strong><span style=\"color:#ff6a3d\">S</span>imply <span style=\"color:#ff6a3d\">T</span>he <span style=\"color:#ff6a3d\">B</span>est</strong> anlamına gelir<br>— Python, Simply The Best —<br>STB, Set-Top Box anlamına gelmez.",
   "post5.method1": "ÖDEME YÖNTEMİ 1",
   "post5.method2": "ÖDEME YÖNTEMİ 2",
   "post5.method3": "ÖDEME YÖNTEMİ 3"
