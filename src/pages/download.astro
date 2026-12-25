@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import apkUrl from '../app/PythonSTB.apk?url';
 
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
 
-// The Download button links to the bundled APK in src/app/PythonSTB.apk,
-// imported above so the build emits it and the button downloads it directly.
+// The Download button links to the bundled APK served from the stable
+// public path /app/PythonSTB.apk, so the saved filename is always PythonSTB.apk.
 ---
 
 <BaseLayout title="Download — PythonSTB" description="Download PythonSTB for Android and browse the Python 3.12 wheel catalog.">
@@ -30,7 +29,7 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
             <span data-i18n="dl.card1.spec3">Python 3.12 inside</span>
           </div>
           <div class="dl-foot">
-            <a class="btn btn-primary" href={apkUrl} download="PythonSTB.apk">
+            <a class="btn btn-primary" href={withBase('/app/PythonSTB.apk')} download="PythonSTB.apk">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="dl.card1.btn">Download the APK</span>
             </a>
