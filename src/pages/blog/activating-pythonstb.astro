@@ -3,7 +3,7 @@ import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
 
 const frontmatter = {
   title: 'How to activate PythonSTB',
-  description: 'From NOT AUTHORIZED to a lifetime license: copy ID1 + ID2 from the app, pay 15€ / $17 by card or BTC, email the Transaction ID, then press RETRY VERIFYING.',
+  description: 'From NOT AUTHORIZED to a lifetime license: copy App KEY from the app, pay 15€ / $17 by card or BTC, email the Transaction ID, then press RETRY VERIFYING.',
   date: '2026-12-13',
 };
 
@@ -35,17 +35,17 @@ const img = (name: string) => withBase(`/img/guide/${name}`);
     the payment information. Later, after we confirm your payment, you will come back here and tap <strong>RETRY VERIFYING</strong> instead.
   </p>
 
-  <h2 data-i18n="post5.s2.t">Copy your two App IDs and the BTC address</h2>
+  <h2 data-i18n="post5.s2.t">Copy your App KEY and the BTC address</h2>
 
   <p data-i18n-html="post5.s2.body">
     The ACTIVATION INFORMATION screen shows the lifetime prices and our official email. Tap the boxes to copy them: the
-    <strong>BTC address</strong> box, and the <strong>Email &amp; IDs</strong> box containing <strong>ID1</strong> and <strong>ID2</strong>
+    <strong>BTC address</strong> box, and the <strong>Email &amp; IDs</strong> box containing <strong>App KEY</strong>
     for this device. Keep both — you need them for the payment and for the email after it.
   </p>
 
   <figure class="shot" style="max-width:340px; margin:26px auto;">
     <div class="phone-shot">
-      <img src={img('activation-info.jpg')} alt="Activation information screen with BTC address box, official email and two App IDs" width="640" loading="lazy" data-i18n-alt="post5.alt2" />
+      <img src={img('activation-info.jpg')} alt="Activation information screen with BTC address box, official email and App KEY" width="640" loading="lazy" data-i18n-alt="post5.alt2" />
     </div>
     <figcaption data-i18n-html="post5.caption2"><strong>ACTIVATION INFORMATION:</strong> prices, BTC address box, and the Email &amp; IDs box (example IDs blurred)</figcaption>
   </figure>
@@ -81,7 +81,7 @@ const img = (name: string) => withBase(`/img/guide/${name}`);
   </figure>
 
   <ol>
-    <li><strong data-i18n="act.m1.s1t">Copy from the app first</strong> — <span data-i18n="act.m1.s1b">Open PythonSTB, tap ACTIVATE APP, and copy ID1 + ID2 together with the BTC address box shown there.</span></li>
+    <li><strong data-i18n="act.m1.s1t">Copy from the app first</strong> — <span data-i18n="act.m1.s1b">Open PythonSTB, tap ACTIVATE APP, and copy App KEY together with the BTC address box shown there.</span></li>
     <li><strong data-i18n="act.m1.s2t">Create your free Paybis account</strong> — <span data-i18n="act.m1.s2b">Open Paybis and sign up — verification takes about 2 minutes, and then you can purchase BTC.</span></li>
     <li><strong data-i18n="act.m1.s3t">Enter amount and your wallet</strong> — <span data-i18n="act.m1.s3b">Spend 15€ / $17, choose Bitcoin, select external wallet and paste the BTC address from the app. Check that “You send crypto” covers the full 15€ / $17 after fees.</span></li>
     <li><strong data-i18n="act.m1.s4t">Pay by card or wallet</strong> — <span data-i18n="act.m1.s4b">Pay with Visa, Mastercard, Apple Pay, Google Pay or PayPal. The BTC is sent to the wallet within minutes (a first purchase can take longer for security checks).</span></li>
@@ -90,20 +90,19 @@ const img = (name: string) => withBase(`/img/guide/${name}`);
   <h2 data-i18n="post5.s4.t">Email us your payment details</h2>
 
   <p data-i18n-html="post5.s4.body">
-    Send an email to <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> with your payment Transaction ID and both App IDs from this device:
+    Send an email to <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> with your payment Transaction ID and App KEY from this device:
   </p>
 
   <pre><code>Subject: PythonSTB Activation
 
 Transaction ID: ............
-ID1: ............
-ID2: ............
+App KEY: ............
 Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
 
   <h2 data-i18n="post5.s5.t">We confirm — then press RETRY VERIFYING</h2>
 
   <p data-i18n-html="post5.s5.body">
-    We check the Transaction ID, the amount, and that it was never used before, then add <strong>ID1 + ID2</strong> on our side.
+    We check the Transaction ID, the amount, and that it was never used before, then add <strong>App KEY</strong> on our side.
     Open the app and press <strong>RETRY VERIFYING</strong> (or reopen it): access is granted for life — PipManager, Script Hub
     and Terminal are ready. There is no code to type into the app.
   </p>
@@ -130,7 +129,7 @@ Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
   </figure>
 
   <ol>
-    <li><strong data-i18n="act.m1.s1t">Copy from the app first</strong> — <span data-i18n="act.m1.s1b">Open PythonSTB, tap ACTIVATE APP, and copy ID1 + ID2 together with the BTC address box shown there.</span></li>
+    <li><strong data-i18n="act.m1.s1t">Copy from the app first</strong> — <span data-i18n="act.m1.s1b">Open PythonSTB, tap ACTIVATE APP, and copy App KEY together with the BTC address box shown there.</span></li>
     <li><strong data-i18n="act.m2.s2t">Create your Ramp account and verify</strong> — <span data-i18n="act.m2.s2b">Open Ramp and sign up. Ramp may ask for identity verification before a card purchase — the exact requirements are shown during checkout.</span></li>
     <li><strong data-i18n="act.m1.s3t">Enter amount and your wallet</strong> — <span data-i18n="act.m1.s3b">Spend 15€ / $17, choose Bitcoin, select external wallet and paste the BTC address from the app. Check that “You send crypto” covers the full 15€ / $17 after fees.</span></li>
     <li><strong data-i18n="act.m2.s4t">Pay by card, Apple Pay or Google Pay</strong> — <span data-i18n="act.m2.s4b">Pay with Visa, Mastercard, Apple Pay or Google Pay (bank transfer and PayPal where available). The Bitcoin is delivered to the wallet address you entered — the exact fee is shown before you pay.</span></li>
@@ -139,20 +138,19 @@ Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
   <h2 data-i18n="post5.s4.t">Email us your payment details</h2>
 
   <p data-i18n-html="post5.s4.body">
-    Send an email to <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> with your payment Transaction ID and both App IDs from this device:
+    Send an email to <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> with your payment Transaction ID and App KEY from this device:
   </p>
 
   <pre><code>Subject: PythonSTB Activation
 
 Transaction ID: ............
-ID1: ............
-ID2: ............
+App KEY: ............
 Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
 
   <h2 data-i18n="post5.s5.t">We confirm — then press RETRY VERIFYING</h2>
 
   <p data-i18n-html="post5.s5.body">
-    We check the Transaction ID, the amount, and that it was never used before, then add <strong>ID1 + ID2</strong> on our side.
+    We check the Transaction ID, the amount, and that it was never used before, then add <strong>App KEY</strong> on our side.
     Open the app and press <strong>RETRY VERIFYING</strong> (or reopen it): access is granted for life — PipManager, Script Hub
     and Terminal are ready. There is no code to type into the app.
   </p>
@@ -164,7 +162,7 @@ Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
 
   <p data-i18n="act.m3.body">
     Already own Bitcoin? Copy the BTC address in the app (ACTIVATE APP screen), send BTC worth
-    15€ / $17 to it, then email the Transaction ID + ID1 + ID2 to pythonstb@proton.me.
+    15€ / $17 to it, then email the Transaction ID + App KEY to pythonstb@proton.me.
   </p>
 
   <ol>
@@ -175,20 +173,19 @@ Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
   <h2 data-i18n="post5.s4.t">Email us your payment details</h2>
 
   <p data-i18n-html="post5.s4.body">
-    Send an email to <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> with your payment Transaction ID and both App IDs from this device:
+    Send an email to <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> with your payment Transaction ID and App KEY from this device:
   </p>
 
   <pre><code>Subject: PythonSTB Activation
 
 Transaction ID: ............
-ID1: ............
-ID2: ............
+App KEY: ............
 Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
 
   <h2 data-i18n="post5.s5.t">We confirm — then press RETRY VERIFYING</h2>
 
   <p data-i18n-html="post5.s5.body">
-    We check the Transaction ID, the amount, and that it was never used before, then add <strong>ID1 + ID2</strong> on our side.
+    We check the Transaction ID, the amount, and that it was never used before, then add <strong>App KEY</strong> on our side.
     Open the app and press <strong>RETRY VERIFYING</strong> (or reopen it): access is granted for life — PipManager, Script Hub
     and Terminal are ready. There is no code to type into the app.
   </p>

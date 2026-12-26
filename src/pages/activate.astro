@@ -7,7 +7,7 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
 // Payment methods (checked Dec 2026): Paybis + Ramp Network card-to-crypto
 // (customer pays by card, BTC is sent to the support wallet copied from the
 // app), or direct BTC from the customer's own wallet. After paying, the
-// customer emails Transaction ID + ID1 + ID2 to pythonstb@proton.me.
+// customer emails Transaction ID + App KEY to pythonstb@proton.me.
 ---
 
 <BaseLayout
@@ -61,7 +61,7 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
       <h2 style="margin-top:44px;" data-i18n="act.pay.title">Three ways to pay</h2>
       <p class="sub" data-i18n="act.pay.sub">
         Choose the way that fits you. Every method ends the same way: you email us the payment
-        Transaction ID with ID1 + ID2 from the app, and your app activates after we confirm.
+        Transaction ID with App KEY from the app, and your app activates after we confirm.
       </p>
 
       <div style="margin:4px 0 26px;">
@@ -106,7 +106,7 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
           <h3 data-i18n="act.m3.title">Pay BTC from your own wallet</h3>
           <p data-i18n="act.m3.body">
             Already own Bitcoin? Copy the BTC address in the app (ACTIVATE APP screen), send BTC worth
-            15€ / $17 to it, then email the Transaction ID + ID1 + ID2 to pythonstb@proton.me.
+            15€ / $17 to it, then email the Transaction ID + App KEY to pythonstb@proton.me.
           </p>
           <a class="btn btn-ghost" href="#how-to-activate">
             <span data-i18n="act.m3.btn">Already have BTC? Follow the guide below</span>
@@ -137,8 +137,8 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
         <div class="step">
           <span class="step-num">1</span>
           <div>
-            <h3 data-i18n="act.s1.title">First: copy your two App IDs</h3>
-            <p data-i18n="act.s1.body">Open PythonSTB and tap ACTIVATE APP. Copy ID1 and ID2 from the box shown there — you need them for the email after payment.</p>
+            <h3 data-i18n="act.s1.title">First: copy your App KEY</h3>
+            <p data-i18n="act.s1.body">Open PythonSTB and tap ACTIVATE APP. Copy App KEY from the box shown there — you need it for the email after payment.</p>
           </div>
         </div>
         <div class="step">
@@ -152,7 +152,7 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
           <span class="step-num">3</span>
           <div>
             <h3 data-i18n="act.s3.title">Email your payment details</h3>
-            <p data-i18n="act.s3.body">Send an email to pythonstb@proton.me with your payment Transaction ID and ID1 + ID2. Keep the service receipt too.</p>
+            <p data-i18n="act.s3.body">Send an email to pythonstb@proton.me with your payment Transaction ID and App KEY. Keep the service receipt too.</p>
           </div>
         </div>
         <div class="step">
