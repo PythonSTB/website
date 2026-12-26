@@ -53,7 +53,7 @@ const img = (name: string) => withBase(`/img/guide/${name}`);
   <h2 data-i18n="post5.s3.t">Pay 15€ / $17 — three ways</h2>
 
   <p data-i18n-html="post5.s3.body">
-    Use the three methods on the <a href="/activate/#price">Activate page</a>: pay by card with <strong>Paybis</strong> or
+    Use the three methods on the <a href={withBase('/activate/#price')}>Activate page</a>: pay by card with <strong>Paybis</strong> or
     <strong>Ramp Network</strong> (Visa, Mastercard, Apple Pay, Google Pay — the BTC is sent to the wallet address you copy
     from the app), or send BTC directly from your own wallet to that address. Card services show their fee before you pay —
     make sure the BTC that arrives still covers the full 15€ / $17, and enter a little more if fees reduce it.
@@ -203,6 +203,6 @@ Paid via: Paybis / Ramp Network / BTC wallet</code></pre>
 
   <p data-i18n-html="post5.closing">
     Questions or a payment problem? Email <a href="mailto:pythonstb@proton.me">pythonstb@proton.me</a> or reach us on <a href="https://t.me/PythonSTB?direct">Telegram</a>.
-    The full payment guide with pictures for all three methods is on the <a href="/activate/">Activate page</a>.
+    The full payment guide with pictures for all three methods is on the <a href={withBase('/activate/')}>Activate page</a>.
   </p>
 </BlogPostLayout>

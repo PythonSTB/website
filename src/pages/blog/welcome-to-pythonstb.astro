@@ -6,6 +6,9 @@ const frontmatter = {
   description: 'What PythonSTB is, why Android wheels matter, and how this site will be used for news and guides.',
   date: '2026-12-12',
 };
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
 ---
 
 <BlogPostLayout frontmatter={frontmatter}>
@@ -43,7 +46,7 @@ const frontmatter = {
 
   <ul>
     <li data-i18n="post1.follow.li1">New package releases will be announced here.</li>
-    <li data-i18n-html="post1.follow.li2">Practical tips (like the <a href="/blog/installing-packages-with-pipmanager/">PipManager guide</a>) will live on this blog and in the <a href="/guides/">Guides</a> section.</li>
+    <li data-i18n-html="post1.follow.li2">Practical tips (like the <a href={withBase('/blog/installing-packages-with-pipmanager/')}>PipManager guide</a>) will live on this blog and in the <a href={withBase('/guides/')}>Guides</a> section.</li>
     <li data-i18n-html="post1.follow.li3">The full package list always lives in the <a href="/pypi312/">wheel catalog</a>.</li>
   </ul>
 
