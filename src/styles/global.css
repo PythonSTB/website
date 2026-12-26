@@ -519,7 +519,14 @@ pre.code-block {
   border: 1px solid var(--border); background: rgba(255,255,255,.03);
   padding: 5px 11px; border-radius: 999px;
 }
+.dl-card .dl-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.dl-card .dl-head .icon-tile { margin-bottom: 0; }
+.dl-card .dl-version { font-size: 34px; font-weight: 800; color: var(--heading); line-height: 1; letter-spacing: -0.01em; }
 .dl-card .dl-foot { margin-top: 22px; }
+.dl-card .dl-checksum { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); word-break: break-all; }
+.dl-card .dl-checksum code { color: var(--muted); font-size: 12px; }
+.dl-card .dl-checksum a { color: var(--muted); text-decoration: underline; }
+.dl-card .dl-perms code { word-break: normal; }
 
 /* Download page sections: tighter spacing so the removed note leaves no empty gaps */
 .dl-page section.block { padding: 16px 0; }

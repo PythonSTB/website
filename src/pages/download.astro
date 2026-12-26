@@ -18,9 +18,12 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
     <section class="block">
       <div class="grid cols-2">
         <div class="card dl-card">
-          <span class="icon-tile green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          </span>
+          <div class="dl-head">
+            <span class="icon-tile green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <span class="dl-version">v1.8.8</span>
+          </div>
           <h3 data-i18n="dl.card1.title">Android — phone or tablet or emulator</h3>
           <p data-i18n="dl.card1.body">The full app with Python 3.12 and PipManager, for ARM64 devices running Android 7.0 (API 24) or newer.</p>
           <div class="specs">
@@ -33,6 +36,9 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}${path}`;
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="dl.card1.btn">Download the APK</span>
             </a>
+            <p class="dl-checksum">APK SHA-256: <code>d7c843726ad616c09f498f0c9d38d9b7d0e4054264328fd5bc82e167ddd3b7b7</code></p>
+            <p class="dl-checksum dl-vt"><a href="https://www.virustotal.com/gui/file/d7c843726ad616c09f498f0c9d38d9b7d0e4054264328fd5bc82e167ddd3b7b7" target="_blank" rel="noopener">VirusTotal: 0/60 No security vendors flagged this file as malicious</a></p>
+            <p class="dl-checksum dl-perms">Permissions: <code>INTERNET</code>, <code>MANAGE_EXTERNAL_STORAGE</code>, <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>, <code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>, <code>WAKE_LOCK</code>, <code>ACCESS_COARSE_LOCATION</code></p>
           </div>
         </div>
       </div>
