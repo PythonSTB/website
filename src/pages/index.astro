@@ -149,6 +149,17 @@ const popular = [
       <h2 data-i18n="home.pop.title">Popular packages</h2>
       <p class="sub" data-i18n-html="home.pop.sub">Install any of these by name in PipManager — the catalog also follows standard PEP 503 naming, so plain <span class="inline-code">pip install</span> flows work too.</p>
       <div class="grid cols-3">
+        <div class="card" style="grid-column: 1 / -1;">
+          <span class="icon-tile blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><polyline points="3 9 21 9"/><polyline points="8 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          <h3 data-i18n-html="feat.c5.title">Full <span class="inline-code">tkinter</span> support</h3>
+          <p data-i18n="feat.c5.body">
+            PythonSTB runs the complete tkinter package on Android — on real phones and in emulators.
+            Its thousands of functions work right inside the app, just like on a Windows PC,
+            making PythonSTB the first Python engine app to run tkinter fully on Android.
+          </p>
+        </div>
         {popular.map((pkg) => (
           <div class="card pkg-card">
             <span class="pkg-name"><span class="inline-code">{pkg.name}</span></span>
